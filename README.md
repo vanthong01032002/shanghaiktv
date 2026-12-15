@@ -5,6 +5,7 @@ helmet, nén gzip, cache file tĩnh 7 ngày, chặn POST khác origin (CSRF),
 giới hạn gửi form 10 lần/15 phút. `config/db.js` (connection pool) và
 `lib/cache.js` đã sẵn để gắn Admin 8.0 + MySQL khi triển khai thật;
 hiện nội dung nằm ở `data/site.js`, đặt phòng lưu `data/bookings.json`.
+Database MySQL: file `database.sql` (8 bảng + dữ liệu mẫu khớp `data/site.js`) — import bằng phpMyAdmin hoặc `mysql -u <user> -p < database.sql`, rồi điền thông tin DB vào `.env`.
 
 ## Chạy
 ```bash
