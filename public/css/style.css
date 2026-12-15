@@ -48,12 +48,13 @@ a{color:inherit;text-decoration:none}
 }
 .topbar-item{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .tb-icon{background:#fff;color:#0077e6;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
-.main-nav{max-width:1240px;margin:0 auto;padding:10px 24px 0;display:flex;align-items:flex-start;justify-content:space-between;position:relative}
-.nav-list{display:flex;align-items:center;gap:26px;list-style:none;padding-top:26px}
+.main-nav{max-width:1240px;margin:0 auto;padding:10px 24px 0;display:flex;align-items:flex-start;justify-content:space-between;position:relative;min-height:86px}
+.nav-list{display:flex;align-items:center;gap:26px;list-style:none;padding-top:26px;flex:1}
+.nav-right{justify-content:flex-end}
 .nav-list a{font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.5px;color:#fff;text-shadow:0 0 12px rgba(47,185,255,.9),0 0 3px rgba(47,185,255,.9);transition:color .25s}
 .nav-list a:hover,.nav-list a.active{color:var(--gold-soft);text-shadow:0 0 12px rgba(245,197,66,.9)}
 .nav-list .sep{color:var(--neon-soft);text-shadow:0 0 10px var(--neon);font-size:13px}
-.logo{flex:none;margin-top:-52px;position:relative;z-index:2}
+.logo{position:absolute;left:50%;top:-42px;transform:translateX(-50%);z-index:2}
 .logo img{width:128px;height:128px;object-fit:cover;border-radius:50%;border:2px solid rgba(47,185,255,.8);box-shadow:0 0 26px rgba(0,140,255,.75),0 0 60px rgba(0,87,255,.45)}
 .lang-flag{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--neon);border-radius:8px;padding:5px 9px;background:rgba(0,20,50,.55);color:#fff;font-size:12px}
 .lang-flag svg{border-radius:3px;display:block}
@@ -351,7 +352,8 @@ html.js .reveal.visible{opacity:1;transform:none}
   .nav-list{display:none}
   .hamburger{display:block;margin-top:22px}
   .logo img{width:92px;height:92px}
-  .logo{margin-top:-40px}
+  .logo{top:-30px}
+  .main-nav{min-height:62px}
   .topbar-inner{-webkit-mask:radial-gradient(circle 54px at 50% calc(100% + 6px),transparent 53px,#000 54px);mask:radial-gradient(circle 54px at 50% calc(100% + 6px),transparent 53px,#000 54px)}
   .topbar-inner{font-size:12px;padding:7px 14px}
   .topbar-item:first-child{display:none}
