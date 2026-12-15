@@ -4,6 +4,13 @@ const path = require('path');
 const helmet = require('helmet');
 const compression = require('compression');
 const { sameOriginGuard, loginLimiter } = require('./apps/middleware/security');
+// Thiếu ảnh (mới git pull) thì tự khôi phục từ assets/images trước khi phục vụ
+try {
+    if (!require('fs').existsSync(path.join(__dirname, 'public', 'images', 'logo.jpg'))) {
+        const n = require('./scripts/restore-images').restoreImages();
+        if (n) console.log('Đã tự khôi phục ' + n + ' ảnh vào public/images');
+    }
+} catch (e) { console.error('Khôi phục ảnh lỗi:', e.message); }
 const repo = require('./lib/repo'); // MySQL (database.sql), tự dự phòng data/site.js khi chưa có DB
 
 const app = express();
