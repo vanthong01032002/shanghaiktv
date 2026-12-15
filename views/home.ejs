@@ -1,0 +1,192 @@
+<%- include('partials/header') %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">SHANGHAI</h1>
+    <p class="hero-sub">Shanghai mở ra không gian giải trí riêng tư, sang trọng và đầy cuốn hút – nơi âm nhạc thăng hoa, ánh sáng mê hoặc và cảm xúc hòa nhịp, mang đến những khoảnh khắc đáng nhớ trong từng cuộc vui.</p>
+    <div class="hero-qr-title">KHÁM PHÁ NGAY TẠI</div>
+    <div class="qr-row">
+      <% const qrs = [['Shanghai Map','/images/qr-1.jpg'],['We chat Shanghai','/images/qr-2.jpg'],['Zalo Shanghai','/images/qr-3.jpg'],['Shanghai@gmail...','/images/qr-4.jpg'],[site.hotline.replace(/ /g,''),'/images/qr-5.jpg']]; %>
+      <% qrs.forEach(function(q){ %>
+      <div class="qr-card"><img src="<%= q[1] %>" alt="QR <%= q[0] %>"><span><%= q[0] %></span></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- VỀ CHÚNG TÔI -->
+<section class="section about">
+  <div class="container about-grid">
+    <div class="about-text reveal">
+      <div class="kicker-neon">VỀ CHÚNG TÔI</div>
+      <h2 class="title-gold-serif">SHANGHAI</h2>
+      <p>Karaoke Shanghai là điểm hẹn giải trí đầy cuốn hút, nơi hội tụ vẻ đẹp sang trọng, không gian hiện đại và những trải nghiệm âm nhạc đầy cảm xúc. Lấy cảm hứng từ sự hoa lệ và nhịp sống sôi động của Thượng Hải, Shanghai mang đến một phong cách KTV khác biệt, thời thượng và đầy ấn tượng.</p>
+      <a class="btn-outline" href="/gioi-thieu">KHÁM PHÁ THÊM <span>⟶</span></a>
+      <div class="features">
+        <div class="feature"><div class="feature-icon blue">🏅</div><span class="blue">DỊCH VỤ ĐẲNG CẤP</span></div>
+        <div class="feature"><div class="feature-icon gold">🎟</div><span class="gold">NHIỀU ƯU ĐÃI</span></div>
+        <div class="feature"><div class="feature-icon blue">✦</div><span class="blue">KTV TUYỂN CHỌN</span></div>
+        <div class="feature"><div class="feature-icon gold">▦</div><span class="gold">KHÔNG GIAN SANG</span></div>
+      </div>
+    </div>
+    <div class="about-media reveal">
+      <img class="about-main-img" src="/images/about-main.jpg" alt="Không gian phòng hát Shanghai">
+    </div>
+    <div class="about-side reveal">
+      <div class="promo-box">
+        <div class="promo-title">ƯU ĐÃI HẤP DẪN</div>
+        <p>Đi nhóm 4 người book bàn trước tặng rượu</p>
+      </div>
+      <div class="kicker-neon big">LIÊN HỆ</div>
+      <p class="about-hotline">Hotline: <a href="tel:<%= site.hotlineRaw %>"><%= site.hotline.replace(/ /g,'') %></a></p>
+      <div class="slider-arrows"><button aria-label="Trước">‹</button><button aria-label="Sau">›</button></div>
+      <div class="about-dj-wrap">
+        <span class="vertical-brand">SHANGHAI</span>
+        <img src="/images/about-dj.jpg" alt="Bàn DJ tại Shanghai">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee dark"><div class="marquee-track">
+  <% for (let i=0;i<4;i++){ %><span class="mq-gold">DỊCH VỤ ĐẲNG CẤP</span><span class="mq-star">✦</span><span class="mq-neon">SHANGHAI</span><span class="mq-star">✦</span><% } %>
+</div></div>
+
+<!-- CHUỖI CHI NHÁNH -->
+<section class="section branches">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker-neon small">SHANGHAI</div>
+        <h2 class="title-gold-serif">CHUỖI CHI NHÁNH</h2>
+      </div>
+      <p class="section-desc">Là điểm hẹn giải trí đầy cuốn hút, nơi hội tụ vẻ đẹp sang trọng, không gian hiện đại và những trải nghiệm âm nhạc đầy cảm xúc.</p>
+      <div class="slider-arrows"><button aria-label="Trước">‹</button><button aria-label="Sau">›</button></div>
+    </div>
+    <div class="branch-grid">
+      <% branches.forEach(function(b){ %>
+      <a class="branch-card reveal" href="/lien-he">
+        <img src="<%= b.image %>" alt="<%= b.name %>">
+        <div class="branch-info">
+          <h3><%= b.name %></h3>
+          <p>◉ <%= b.address %></p>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- DANH MỤC PHÒNG -->
+<section class="section rooms-sec">
+  <div class="ghost-title">SHANGHAI</div>
+  <h2 class="title-gold-serif center">DANH MỤC PHÒNG</h2>
+  <div class="container room-panel">
+    <div class="room-feature reveal">
+      <img src="<%= rooms[0].image %>" alt="<%= rooms[0].name %>">
+      <div class="room-feature-text">
+        <h3 class="room-name-neon"><%= rooms[0].name %></h3>
+        <p><%= rooms[0].desc %></p>
+        <a class="btn-outline" href="/hang-phong/<%= rooms[0].slug %>">KHÁM PHÁ THÊM <span>⟶</span></a>
+      </div>
+    </div>
+    <div class="room-thumbs">
+      <% rooms.forEach(function(r, i){ %>
+      <a class="room-thumb reveal" href="/hang-phong/<%= r.slug %>">
+        <span class="room-num <%= i===0 ? 'gold' : 'blue' %>">0<%= i+1 %></span>
+        <img src="<%= r.thumb %>" alt="<%= r.name %>">
+        <span class="room-thumb-name"><%= r.name %></span>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- LIÊN HỆ ĐẶT PHÒNG -->
+<section class="section booking">
+  <img class="gate-img" src="/images/gate.jpg" alt="Shanghai Karaoke">
+  <div class="booking-frame container">
+    <span class="booking-vertical">BOOKING</span>
+    <h2 class="title-gold-serif center">LIÊN HỆ ĐẶT PHÒNG</h2>
+    <form class="booking-form" method="post" action="/dat-phong">
+      <div class="form-row two">
+        <input name="name" placeholder="Họ và tên" required>
+        <input name="phone" placeholder="Điện thoại" required>
+      </div>
+      <div class="form-row three">
+        <input name="guests" placeholder="Số người" type="number" min="1">
+        <input name="datetime" type="datetime-local">
+        <select name="room">
+          <option value="">Loại phòng</option>
+          <% rooms.forEach(function(r){ %><option><%= r.name %></option><% }) %>
+        </select>
+      </div>
+      <textarea name="note" rows="4" placeholder="Nội dung liên hệ..."></textarea>
+      <div class="form-actions">
+        <button class="btn-gold" type="submit">GỬI LIÊN HỆ</button>
+        <a class="btn-dark" href="tel:<%= site.hotlineRaw %>">GỌI HOTLINE</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="marquee dark"><div class="marquee-track">
+  <% for (let i=0;i<4;i++){ %><span class="mq-gold">ALBUM ẢNH</span><span class="mq-star">✦</span><span class="mq-neon">SHANGHAI</span><span class="mq-star">✦</span><% } %>
+</div></div>
+
+<!-- ALBUM -->
+<section class="section album-sec">
+  <div class="album-collage">
+    <img class="al al1" src="/images/album-1.jpg" alt="Album Shanghai">
+    <img class="al al2" src="/images/album-2.jpg" alt="Album Shanghai">
+    <img class="al al3" src="/images/album-3.jpg" alt="Album Shanghai">
+    <img class="al al4" src="/images/album-4.jpg" alt="Album Shanghai">
+    <img class="al al5" src="/images/album-5.jpg" alt="Album Shanghai">
+    <div class="album-title">LƯU GIỮ<br>KHOẢNH KHẮC</div>
+    <img class="al al6" src="/images/album-6.jpg" alt="Album Shanghai">
+    <img class="al al7" src="/images/album-7.jpg" alt="Album Shanghai">
+    <img class="al al8" src="/images/album-8.jpg" alt="Album Shanghai">
+  </div>
+  <div class="center"><a class="btn-outline" href="/album">XEM TOÀN BỘ ALBUM <span>⟶</span></a></div>
+</section>
+
+<!-- VIDEO TIKTOK -->
+<section class="section tiktok-sec">
+  <div class="ghost-title">SHANGHAI</div>
+  <h2 class="title-gold-serif center">VIDEO TIKTOK</h2>
+  <div class="tiktok-row container">
+    <% [1,2,3].forEach(function(n){ %>
+    <div class="tiktok-card reveal <%= n===2 ? 'mid' : '' %>">
+      <img src="/images/tiktok-<%= n %>.jpg" alt="Video TikTok Shanghai <%= n %>">
+      <span class="play-btn">▶</span>
+    </div>
+    <% }) %>
+  </div>
+</section>
+
+<div class="marquee gold-band"><div class="marquee-track">
+  <% for (let i=0;i<4;i++){ %><span>DỊCH VỤ ĐẲNG CẤP</span><span>✦</span><span>SHANGHAI</span><span>✦</span><% } %>
+</div></div>
+
+<!-- TIN TỨC -->
+<section class="section news-sec">
+  <div class="ghost-title">SHANGHAI</div>
+  <h2 class="title-gold-serif center">TIN TỨC &amp; SỰ KIỆN</h2>
+  <div class="container news-grid">
+    <a class="news-main reveal" href="/tin-tuc/<%= news[0].slug %>"><img src="/images/news-main.jpg" alt="Tin tức Shanghai"></a>
+    <div class="news-list">
+      <% news.forEach(function(n, i){ %>
+      <a class="news-item reveal" href="/tin-tuc/<%= n.slug %>">
+        <div class="news-date <%= ['gold','white','blue'][i] %>"><strong><%= n.day %></strong><span><%= n.month %></span></div>
+        <div>
+          <h3><%= n.title %></h3>
+          <p><%= n.excerpt %></p>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

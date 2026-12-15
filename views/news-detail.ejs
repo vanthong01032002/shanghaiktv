@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<%- include('partials/banner', { bannerTitle: 'TIN TỨC & SỰ KIỆN' }) %>
+<section class="section">
+  <div class="container article">
+    <p class="article-date"><%= post.day %> · <%= post.month %></p>
+    <h2 class="article-title"><%= post.title %></h2>
+    <img class="article-img" src="<%= post.image %>" alt="<%= post.title %>">
+    <p><%= post.excerpt %></p>
+    <p>Shanghai Karaoke là điểm hẹn giải trí đầy cuốn hút tại <%= site.address %>, nơi hội tụ vẻ đẹp sang trọng, không gian hiện đại và những trải nghiệm âm nhạc đầy cảm xúc. Lấy cảm hứng từ sự hoa lệ và nhịp sống sôi động của Thượng Hải, Shanghai mang đến một phong cách KTV khác biệt, thời thượng và đầy ấn tượng.</p>
+    <p>Đặt phòng qua hotline <a href="tel:<%= site.hotlineRaw %>"><%= site.hotline %></a> để được giữ phòng đẹp nhất.</p>
+    <h3 class="title-gold-serif small">TIN KHÁC</h3>
+    <div class="news-list">
+      <% news.filter(function(n){ return n.slug !== post.slug; }).forEach(function(n){ %>
+      <a class="news-item" href="/tin-tuc/<%= n.slug %>">
+        <div class="news-date blue"><strong><%= n.day %></strong><span><%= n.month %></span></div>
+        <div><h3><%= n.title %></h3><p><%= n.excerpt %></p></div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

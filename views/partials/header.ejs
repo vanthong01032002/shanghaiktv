@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title %></title>
+<meta name="description" content="Shanghai Karaoke — không gian giải trí riêng tư, sang trọng tại 111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM. Hotline <%= site.hotline %>.">
+<link rel="icon" href="/images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=1">
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="topbar-item"><span class="tb-icon">◉</span> <%= site.address %></span>
+      <a class="topbar-item hotline" href="tel:<%= site.hotlineRaw %>"><span class="tb-icon">✆</span> Hotline: <strong><%= site.hotline %></strong></a>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <button class="hamburger" id="hamburger" aria-label="Mở menu">☰</button>
+    <ul class="nav-list nav-left">
+      <li><a href="/" class="<%= path === '/' ? 'active' : '' %>">TRANG CHỦ</a></li>
+      <li class="sep">✦</li>
+      <li><a href="/gioi-thieu" class="<%= path === '/gioi-thieu' ? 'active' : '' %>">GIỚI THIỆU</a></li>
+      <li class="sep">✦</li>
+      <li><a href="/hang-phong" class="<%= path.startsWith('/hang-phong') ? 'active' : '' %>">HẠNG PHÒNG</a></li>
+    </ul>
+    <a class="logo" href="/"><img src="/images/logo.jpg" alt="Shanghai KTV"></a>
+    <ul class="nav-list nav-right">
+      <li><a href="/album" class="<%= path === '/album' ? 'active' : '' %>">ALBUM</a></li>
+      <li class="sep">✦</li>
+      <li><a href="/tin-tuc" class="<%= path.startsWith('/tin-tuc') ? 'active' : '' %>">TIN TỨC</a></li>
+      <li class="sep">✦</li>
+      <li><a href="/lien-he" class="<%= path === '/lien-he' ? 'active' : '' %>">LIÊN HỆ</a></li>
+      <li><span class="lang-flag" title="Tiếng Việt">🇻🇳 ▾</span></li>
+    </ul>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/">TRANG CHỦ</a>
+    <a href="/gioi-thieu">GIỚI THIỆU</a>
+    <a href="/hang-phong">HẠNG PHÒNG</a>
+    <a href="/album">ALBUM</a>
+    <a href="/tin-tuc">TIN TỨC</a>
+    <a href="/lien-he">LIÊN HỆ</a>
+    <a href="/bang-gia">BẢNG GIÁ</a>
+  </div>
+</header>
+<main>

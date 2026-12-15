@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<%- include('partials/banner', { bannerTitle: 'BẢNG GIÁ' }) %>
+<section class="section">
+  <div class="container">
+    <div class="ghost-title">SHANGHAI</div>
+    <h2 class="title-gold-serif center">BẢNG GIÁ PHÒNG</h2>
+    <div class="price-table-wrap">
+      <table class="price-table">
+        <thead><tr><th>Hạng phòng</th><th>Sức chứa</th><th>Đặc điểm</th><th>Giá</th></tr></thead>
+        <tbody>
+        <% priceRows.forEach(function(p){ %>
+          <tr><td class="room-cell"><%= p.room %></td><td><%= p.capacity %></td><td><%= p.note %></td><td><a href="tel:<%= site.hotlineRaw %>">Liên hệ</a></td></tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-desc center">Giá phòng thay đổi theo khung giờ và chương trình ưu đãi. Gọi <a href="tel:<%= site.hotlineRaw %>"><%= site.hotline %></a> để nhận báo giá chính xác nhất. Ưu đãi: đi nhóm 4 người book bàn trước tặng rượu.</p>
+  </div>
+</section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

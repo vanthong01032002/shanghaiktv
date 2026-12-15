@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<%- include('partials/banner', { bannerTitle: 'ALBUM ẢNH' }) %>
+<section class="section album-sec">
+  <h2 class="album-title center">LƯU GIỮ KHOẢNH KHẮC</h2>
+  <div class="container album-grid">
+    <% album.concat(['/images/about-main.jpg','/images/branch-2.jpg','/images/room-main.jpg','/images/news-main.jpg']).forEach(function(src){ %>
+    <a class="album-item reveal" href="<%= src %>" target="_blank" rel="noopener"><img src="<%= src %>" alt="Album Shanghai Karaoke" loading="lazy"></a>
+    <% }) %>
+  </div>
+</section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

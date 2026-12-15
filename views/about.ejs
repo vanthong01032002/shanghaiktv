@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<%- include('partials/banner', { bannerTitle: 'GIỚI THIỆU' }) %>
+<section class="section">
+  <div class="container about-grid inner">
+    <div class="about-text">
+      <div class="kicker-neon">VỀ CHÚNG TÔI</div>
+      <h2 class="title-gold-serif">SHANGHAI</h2>
+      <p>Karaoke Shanghai là điểm hẹn giải trí đầy cuốn hút, nơi hội tụ vẻ đẹp sang trọng, không gian hiện đại và những trải nghiệm âm nhạc đầy cảm xúc. Lấy cảm hứng từ sự hoa lệ và nhịp sống sôi động của Thượng Hải, Shanghai mang đến một phong cách KTV khác biệt, thời thượng và đầy ấn tượng.</p>
+      <p>Shanghai mở ra không gian giải trí riêng tư, sang trọng và đầy cuốn hút – nơi âm nhạc thăng hoa, ánh sáng mê hoặc và cảm xúc hòa nhịp, mang đến những khoảnh khắc đáng nhớ trong từng cuộc vui.</p>
+      <div class="features">
+        <div class="feature"><div class="feature-icon blue">🏅</div><span class="blue">DỊCH VỤ ĐẲNG CẤP</span></div>
+        <div class="feature"><div class="feature-icon gold">🎟</div><span class="gold">NHIỀU ƯU ĐÃI</span></div>
+        <div class="feature"><div class="feature-icon blue">✦</div><span class="blue">KTV TUYỂN CHỌN</span></div>
+        <div class="feature"><div class="feature-icon gold">▦</div><span class="gold">KHÔNG GIAN SANG</span></div>
+      </div>
+    </div>
+    <div class="about-media"><img class="about-main-img" src="/images/about-main.jpg" alt="Không gian Shanghai"></div>
+    <div class="about-side">
+      <div class="promo-box"><div class="promo-title">ƯU ĐÃI HẤP DẪN</div><p>Đi nhóm 4 người book bàn trước tặng rượu</p></div>
+      <div class="kicker-neon big">LIÊN HỆ</div>
+      <p class="about-hotline">Hotline: <a href="tel:<%= site.hotlineRaw %>"><%= site.hotline %></a></p>
+      <div class="about-dj-wrap"><span class="vertical-brand">SHANGHAI</span><img src="/images/about-dj.jpg" alt="Bàn DJ Shanghai"></div>
+    </div>
+  </div>
+</section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

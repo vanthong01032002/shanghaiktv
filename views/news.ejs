@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<%- include('partials/banner', { bannerTitle: 'TIN TỨC & SỰ KIỆN' }) %>
+<section class="section news-sec">
+  <div class="container news-grid">
+    <a class="news-main" href="/tin-tuc/<%= news[0].slug %>"><img src="/images/news-main.jpg" alt="Tin tức Shanghai"></a>
+    <div class="news-list">
+      <% news.forEach(function(n, i){ %>
+      <a class="news-item" href="/tin-tuc/<%= n.slug %>">
+        <div class="news-date <%= ['gold','white','blue'][i] %>"><strong><%= n.day %></strong><span><%= n.month %></span></div>
+        <div><h3><%= n.title %></h3><p><%= n.excerpt %></p></div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>
