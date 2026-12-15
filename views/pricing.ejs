@@ -9,7 +9,7 @@
         <thead><tr><th>Hạng phòng</th><th>Sức chứa</th><th>Đặc điểm</th><th>Giá</th></tr></thead>
         <tbody>
         <% priceRows.forEach(function(p){ %>
-          <tr><td class="room-cell"><%= p.room %></td><td><%= p.capacity %></td><td><%= p.note %></td><td><a href="tel:<%= site.hotlineRaw %>">Liên hệ</a></td></tr>
+          <tr><td class="room-cell"><%= p.room %></td><td><%= p.capacity %></td><td><%= p.note %></td><td><% if (p.price && p.price !== 'Liên hệ') { %><%= p.price %><% } else { %><a href="tel:<%= site.hotlineRaw %>">Liên hệ</a><% } %></td></tr>
         <% }) %>
         </tbody>
       </table>

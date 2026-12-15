@@ -45,10 +45,10 @@ const news = [
 const album = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => '/images/album-' + n + '.jpg');
 
 const priceRows = [
-    { room: 'PHÒNG CT01', capacity: '10 – 15 khách', note: 'Phong cách Hoa, bàn DJ, LED đổi màu theo nhạc' },
-    { room: 'PHÒNG CT02', capacity: '8 – 12 khách', note: 'Tông tím neon, phù hợp nhóm bạn trẻ' },
-    { room: 'PHÒNG CT03', capacity: '15 – 20 khách', note: 'Họa tiết vàng đen, tiệc sinh nhật – công ty' },
-    { room: 'PHÒNG CT04', capacity: '20 – 30 khách', note: 'Phòng lớn nhất, sân khấu mini, sàn LED' }
+    { room: 'PHÒNG CT01', capacity: '10 – 15 khách', note: 'Phong cách Hoa, bàn DJ, LED đổi màu theo nhạc', price: 'Liên hệ' },
+    { room: 'PHÒNG CT02', capacity: '8 – 12 khách', note: 'Tông tím neon, phù hợp nhóm bạn trẻ', price: 'Liên hệ' },
+    { room: 'PHÒNG CT03', capacity: '15 – 20 khách', note: 'Họa tiết vàng đen, tiệc sinh nhật – công ty', price: 'Liên hệ' },
+    { room: 'PHÒNG CT04', capacity: '20 – 30 khách', note: 'Phòng lớn nhất, sân khấu mini, sàn LED', price: 'Liên hệ' }
 ];
 
 module.exports = { site, branches, rooms, news, album, priceRows };

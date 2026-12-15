@@ -38,11 +38,19 @@ CREATE TABLE IF NOT EXISTS branches (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO branches (name, address, hotline, image, sort_order) VALUES
-  ('CN SHANGHAI 1', '111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM', '0706 847 286', '/images/branch-1.jpg', 1),
-  ('CN SHANGHAI 2', '111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM', '0706 847 286', '/images/branch-2.jpg', 2),
-  ('CN SHANGHAI 2', '111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM', '0706 847 286', '/images/branch-3.jpg', 3),
-  ('CN SHANGHAI 2', '111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM', '0706 847 286', '/images/branch-4.jpg', 4);
+-- Seed chống trùng khi import lại file (kiểm tra theo ảnh chi nhánh)
+INSERT INTO branches (name, address, hotline, image, sort_order)
+SELECT 'CN SHANGHAI 1', '111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM', '0706 847 286', '/images/branch-1.jpg', 1
+WHERE NOT EXISTS (SELECT 1 FROM branches WHERE image = '/images/branch-1.jpg');
+INSERT INTO branches (name, address, hotline, image, sort_order)
+SELECT 'CN SHANGHAI 2', '111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM', '0706 847 286', '/images/branch-2.jpg', 2
+WHERE NOT EXISTS (SELECT 1 FROM branches WHERE image = '/images/branch-2.jpg');
+INSERT INTO branches (name, address, hotline, image, sort_order)
+SELECT 'CN SHANGHAI 2', '111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM', '0706 847 286', '/images/branch-3.jpg', 3
+WHERE NOT EXISTS (SELECT 1 FROM branches WHERE image = '/images/branch-3.jpg');
+INSERT INTO branches (name, address, hotline, image, sort_order)
+SELECT 'CN SHANGHAI 2', '111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM', '0706 847 286', '/images/branch-4.jpg', 4
+WHERE NOT EXISTS (SELECT 1 FROM branches WHERE image = '/images/branch-4.jpg');
 
 -- ---------- Hạng phòng (kèm bảng giá) ----------
 CREATE TABLE IF NOT EXISTS rooms (
@@ -115,13 +123,19 @@ CREATE TABLE IF NOT EXISTS album_photos (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO album_photos (image, sort_order) VALUES
-  ('/images/album-1.jpg', 1), ('/images/album-2.jpg', 2),
-  ('/images/album-3.jpg', 3), ('/images/album-4.jpg', 4),
-  ('/images/album-5.jpg', 5), ('/images/album-6.jpg', 6),
-  ('/images/album-7.jpg', 7), ('/images/album-8.jpg', 8),
-  ('/images/about-main.jpg', 9), ('/images/branch-2.jpg', 10),
-  ('/images/room-main.jpg', 11), ('/images/news-main.jpg', 12);
+-- Seed chống trùng khi import lại file (kiểm tra theo đường dẫn ảnh)
+INSERT INTO album_photos (image, sort_order) SELECT '/images/album-1.jpg', 1 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/album-1.jpg');
+INSERT INTO album_photos (image, sort_order) SELECT '/images/album-2.jpg', 2 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/album-2.jpg');
+INSERT INTO album_photos (image, sort_order) SELECT '/images/album-3.jpg', 3 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/album-3.jpg');
+INSERT INTO album_photos (image, sort_order) SELECT '/images/album-4.jpg', 4 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/album-4.jpg');
+INSERT INTO album_photos (image, sort_order) SELECT '/images/album-5.jpg', 5 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/album-5.jpg');
+INSERT INTO album_photos (image, sort_order) SELECT '/images/album-6.jpg', 6 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/album-6.jpg');
+INSERT INTO album_photos (image, sort_order) SELECT '/images/album-7.jpg', 7 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/album-7.jpg');
+INSERT INTO album_photos (image, sort_order) SELECT '/images/album-8.jpg', 8 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/album-8.jpg');
+INSERT INTO album_photos (image, sort_order) SELECT '/images/about-main.jpg', 9 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/about-main.jpg');
+INSERT INTO album_photos (image, sort_order) SELECT '/images/branch-2.jpg', 10 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/branch-2.jpg');
+INSERT INTO album_photos (image, sort_order) SELECT '/images/room-main.jpg', 11 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/room-main.jpg');
+INSERT INTO album_photos (image, sort_order) SELECT '/images/news-main.jpg', 12 WHERE NOT EXISTS (SELECT 1 FROM album_photos WHERE image = '/images/news-main.jpg');
 
 -- ---------- Đặt phòng / liên hệ (form trên web ghi vào đây) ----------
 CREATE TABLE IF NOT EXISTS bookings (
