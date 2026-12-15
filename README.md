@@ -4,8 +4,8 @@ Dựng trên nền tảng TEKORA đã nâng cấp (15/12/2026): Express 5 + EJS,
 helmet, nén gzip, cache file tĩnh 7 ngày, chặn POST khác origin (CSRF),
 giới hạn gửi form 10 lần/15 phút. `config/db.js` (connection pool) và
 `lib/cache.js` đã sẵn để gắn Admin 8.0 + MySQL khi triển khai thật;
-hiện nội dung nằm ở `data/site.js`, đặt phòng lưu `data/bookings.json`.
-Database MySQL: file `database.sql` (8 bảng + dữ liệu mẫu khớp `data/site.js`) — import bằng phpMyAdmin hoặc `mysql -u <user> -p < database.sql`, rồi điền thông tin DB vào `.env`.
+web đọc/ghi thẳng MySQL qua `lib/repo.js` (cache 60 giây): cài đặt, chi nhánh, phòng, tin tức, album lấy từ DB; form đặt phòng ghi vào bảng `bookings`. Chưa cấu hình DB hoặc DB mất kết nối thì web tự dùng dữ liệu mẫu `data/site.js` và ghi đặt phòng vào `data/bookings.json` — không sập, không mất khách.
+Database: file `database.sql` (8 bảng + dữ liệu mẫu) — import bằng phpMyAdmin hoặc `mysql -u <user> -p < database.sql`, rồi điền `DB_HOST/DB_USER/DB_PASS/DB_NAME` vào `.env` và restart app.
 
 ## Chạy
 ```bash
