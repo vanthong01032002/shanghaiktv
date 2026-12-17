@@ -135,17 +135,8 @@ a{color:inherit;text-decoration:none}
 .feature span.blue{color:#bfeaff;text-shadow:0 0 12px var(--neon)}
 .feature span.gold{color:var(--gold-soft);text-shadow:0 0 12px rgba(245,197,66,.8)}
 .about-media{position:relative}
-.about-media::before,.about-media::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none}
-.about-media::before{width:155%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-18deg);
-  background:conic-gradient(from 210deg,transparent 0deg,rgba(92,201,255,.95) 55deg,rgba(0,87,255,.25) 110deg,transparent 165deg,rgba(47,185,255,.75) 235deg,transparent 300deg,rgba(120,220,255,.9) 345deg,transparent 360deg);
-  -webkit-mask:radial-gradient(closest-side,transparent 72%,#000 74%,#000 79%,transparent 81%);
-          mask:radial-gradient(closest-side,transparent 72%,#000 74%,#000 79%,transparent 81%);
-  filter:drop-shadow(0 0 14px rgba(47,185,255,.8))}
-.about-media::after{width:138%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(24deg);
-  background:conic-gradient(from 40deg,transparent 0deg,rgba(160,230,255,.9) 70deg,transparent 150deg,rgba(0,120,255,.55) 230deg,transparent 320deg);
-  -webkit-mask:radial-gradient(closest-side,transparent 82%,#000 83%,#000 85%,transparent 86%);
-          mask:radial-gradient(closest-side,transparent 82%,#000 83%,#000 85%,transparent 86%);
-  filter:drop-shadow(0 0 10px rgba(47,185,255,.7))}
+.about-media::before{content:'';position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:url('/images/about-ring.jpg') center/contain no-repeat;opacity:.6;z-index:0;pointer-events:none;mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,#000 78%,transparent 99%);mask:radial-gradient(closest-side,#000 78%,transparent 99%)}
+
 .about-main-img{position:relative;z-index:1;border-radius:16px;box-shadow:0 0 44px rgba(0,140,255,.4);width:100%;height:560px;object-fit:cover}
 .promo-box{text-align:center;margin-bottom:30px}
 .promo-title{font-family:var(--font-display);font-weight:600;letter-spacing:2px;color:var(--gold-soft);font-size:19px}
