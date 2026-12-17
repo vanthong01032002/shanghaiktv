@@ -68,7 +68,7 @@ a{color:inherit;text-decoration:none}
 .hero{
   min-height:min(100svh,1060px);display:flex;align-items:center;justify-content:center;text-align:center;
   padding:210px 20px 90px;position:relative;
-  background:linear-gradient(180deg,rgba(0,2,10,.30),rgba(0,2,10,.04) 35%,rgba(0,2,10,.16) 68%,rgba(0,2,10,.88) 100%),url('/images/hero-bg.jpg') center 30%/cover no-repeat;
+  background:linear-gradient(180deg,rgba(0,2,10,.30),rgba(0,2,10,.04) 35%,rgba(0,2,10,.16) 68%,rgba(0,2,10,.88) 100%),url('/images/hero-bg.jpg?v=3') center 30%/cover no-repeat;
 }
 .hero-title{
   font-family:var(--font-serif);font-weight:500;font-size:clamp(60px,9.5vw,140px);letter-spacing:9px;color:#fff;line-height:1.05;
@@ -215,18 +215,18 @@ a{color:inherit;text-decoration:none}
 .room-thumb img{border-radius:16px;width:100%;height:210px;object-fit:cover;border:1px solid rgba(47,185,255,.4);transition:transform .35s}
 .room-thumb:hover img{transform:scale(1.03)}
 .room-num{
-  position:absolute;top:-24px;right:-8px;z-index:2;width:64px;height:64px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:26px;color:#04122e;
+  position:absolute;top:-24px;right:-8px;z-index:2;width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:19px;color:#04122e;
 }
 .room-num.gold{background:radial-gradient(circle at 35% 30%,#fff3c4,#f5c542 65%,#c98f16);box-shadow:0 0 22px rgba(245,197,66,.75)}
 .room-num.blue{background:radial-gradient(circle at 35% 30%,#bfeaff,#00a2ff 60%,#0038c8);color:#fff;box-shadow:0 0 22px rgba(0,140,255,.8)}
 .room-thumb-name{display:block;margin-top:16px;font-family:var(--font-display);font-weight:700;font-size:21px;color:#fff;text-shadow:0 0 12px var(--neon)}
 
 /* ===== Booking ===== */
-.booking{background:linear-gradient(180deg,rgba(0,2,10,.55),rgba(0,2,10,.92)),url('/images/dragon-bg.jpg') center top/cover no-repeat;padding-top:40px}
-.gate-img{max-width:1180px;width:94%;margin:0 auto;border-radius:10px}
+.booking{background:linear-gradient(180deg,rgba(0,2,10,.45),rgba(0,2,10,.88)),url('/images/dragon-bg.jpg?v=2') center top/cover no-repeat;padding-top:40px}
+.gate-img{max-width:1060px;width:92%;margin:0 auto -34px;position:relative;z-index:2;display:block}
 .booking-frame{
-  position:relative;margin-top:-6px;padding:56px 90px 60px;border:2px solid rgba(47,185,255,.85);border-radius:8px;
+  position:relative;margin-top:0;padding:56px 90px 60px;border:2px solid rgba(47,185,255,.85);border-radius:8px;
   background:rgba(0,2,10,.88);box-shadow:0 0 34px rgba(0,140,255,.5),inset 0 0 70px rgba(0,60,180,.22);
 }
 .booking-vertical{
@@ -246,7 +246,7 @@ a{color:inherit;text-decoration:none}
 .form-actions{display:flex;gap:18px;justify-content:center;margin-top:26px;flex-wrap:wrap}
 
 /* ===== Album ===== */
-.album-collage{position:relative;max-width:1600px;margin:0 auto;height:880px}
+.album-collage{position:relative;max-width:1320px;margin:0 auto;height:740px}
 .album-collage .al{position:absolute;border-radius:16px;object-fit:cover;box-shadow:0 18px 44px rgba(0,0,0,.65)}
 .al1{left:0;top:70px;width:400px;height:390px}
 .al2{left:31%;top:10px;width:380px;height:390px}
@@ -257,8 +257,8 @@ a{color:inherit;text-decoration:none}
 .al7{left:65%;top:310px;width:415px;height:530px}
 .al8{right:1%;top:540px;width:390px;height:330px}
 .album-title{
-  position:absolute;left:31%;top:415px;z-index:3;font-family:var(--font-serif);font-weight:600;font-size:52px;line-height:1.25;letter-spacing:2px;color:#fff;
-  text-shadow:0 0 10px var(--neon),0 0 38px rgba(0,140,255,.95);
+  position:absolute;left:33%;top:268px;padding:14px 26px;border-radius:18px;background:rgba(0,3,16,.72);box-shadow:0 0 44px rgba(0,3,16,.9);z-index:3;font-family:var(--font-neon);font-weight:400;font-size:40px;line-height:1.3;letter-spacing:3px;text-align:center;
+  color:rgba(16,60,110,.45);-webkit-text-stroke:1.3px #5cc9ff;text-shadow:0 0 16px rgba(0,150,255,.85),0 0 42px rgba(0,110,255,.55);
 }
 .album-title.center{position:static;text-align:center;margin-bottom:44px}
 .album-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -294,7 +294,7 @@ a{color:inherit;text-decoration:none}
 /* ===== Inner pages ===== */
 .page-banner{
   padding:250px 0 70px;text-align:center;
-  background:linear-gradient(180deg,rgba(0,2,10,.45),rgba(0,2,10,.92)),url('/images/hero-bg.jpg') center 30%/cover no-repeat;
+  background:linear-gradient(180deg,rgba(0,2,10,.45),rgba(0,2,10,.92)),url('/images/hero-bg.jpg?v=3') center 30%/cover no-repeat;
 }
 .breadcrumb{margin-top:16px;color:var(--muted);font-size:15px}
 .breadcrumb a{color:var(--neon-soft)}
