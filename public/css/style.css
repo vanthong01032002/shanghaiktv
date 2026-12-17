@@ -214,6 +214,8 @@ a{color:inherit;text-decoration:none}
 
 .about-sec{padding-bottom:36px;background:linear-gradient(180deg,rgba(0,2,10,.86),rgba(0,2,10,.62) 45%,rgba(0,2,10,.88)),url('/images/about-bg.jpg') center/cover no-repeat}
 .features-wide{grid-column:1/3;margin-top:-194px}
+.rooms-sec{background:linear-gradient(180deg,rgba(0,2,10,.90),rgba(0,2,10,.78) 50%,rgba(0,2,10,.92)),url('/images/rooms-bg.jpg') center/cover no-repeat}
+.tiktok-sec{background:linear-gradient(180deg,rgba(0,2,10,.92),rgba(0,2,10,.80) 50%,rgba(0,2,10,.94)),url('/images/tiktok-bg.jpg') center/cover no-repeat}
 /* ===== Booking ===== */
 .booking{background:linear-gradient(180deg,rgba(0,2,10,.45),rgba(0,2,10,.88)),url('/images/dragon-bg.jpg?v=2') center top/cover no-repeat;padding-top:40px}
 .booking-frame{
@@ -305,7 +307,7 @@ a{color:inherit;text-decoration:none}
 .article a{color:var(--gold-soft)}
 
 /* ===== Footer ===== */
-.site-footer{position:relative;text-align:center;padding:70px 0 0;background:linear-gradient(180deg,rgba(0,2,10,.82),rgba(0,2,10,.96)),url('/images/footer-bg.jpg') center/cover no-repeat}
+.site-footer{position:relative;text-align:center;padding:70px 0 0;background:linear-gradient(180deg,rgba(0,2,10,.90),rgba(0,2,10,.82) 55%,rgba(0,2,10,.95)),url('/images/footer-bg.jpg?v=2') center/cover no-repeat}
 .footer-logo{width:190px;height:190px;object-fit:cover;border-radius:50%;margin:0 auto;border:2px solid rgba(47,185,255,.8);box-shadow:0 0 40px rgba(0,140,255,.8)}
 .footer-brand{font-family:var(--font-serif);font-weight:600;font-size:clamp(38px,5vw,64px);letter-spacing:4px;color:#fff;margin:22px 0 54px;text-shadow:0 0 10px var(--neon),0 0 40px rgba(0,140,255,.9)}
 .footer-grid{max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.1fr 1fr .95fr;gap:56px;text-align:left}
@@ -363,7 +365,9 @@ html.js .reveal.visible{opacity:1;transform:none}
   .main-nav{min-height:62px}
   .topbar-inner{font-size:12px;padding:7px 14px}
   .topbar-item:first-child{display:none}
-  .topbar-inner{justify-content:center}
+  .topbar-inner{justify-content:flex-end}
+  .features-wide{grid-column:1/-1;margin-top:36px}
+  .about-main-img{height:360px}
   .hero{padding-top:190px}
   .about-grid,.room-feature,.news-grid{grid-template-columns:1fr}
   .room-feature.reverse{direction:ltr}
@@ -381,6 +385,12 @@ html.js .reveal.visible{opacity:1;transform:none}
   .page-banner{padding-top:200px}
 }
 @media(max-width:560px){
+  .hero-title{font-size:42px;letter-spacing:3px}
+  .topbar-item.hotline{font-size:0}
+  .topbar-item.hotline strong{font-size:13px}
+  .about-main-img{height:300px}
+  .about-dj-wrap img{height:260px}
+  .vertical-brand{font-size:26px}
   .branch-grid,.room-thumbs,.album-grid{grid-template-columns:1fr}
   .qr-card{width:calc(50% - 10px)}
   .room-panel{padding:40px 22px}
