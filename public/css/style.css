@@ -222,9 +222,9 @@ a{color:inherit;text-decoration:none}
 .room-num.blue{background:radial-gradient(circle at 35% 30%,#bfeaff,#00a2ff 60%,#0038c8);color:#fff;box-shadow:0 0 22px rgba(0,140,255,.8)}
 .room-thumb-name{display:block;margin-top:16px;font-family:var(--font-display);font-weight:700;font-size:21px;color:#fff;text-shadow:0 0 12px var(--neon)}
 
+.about-sec{background:linear-gradient(180deg,rgba(0,2,10,.86),rgba(0,2,10,.62) 45%,rgba(0,2,10,.88)),url('/images/about-bg.jpg') center/cover no-repeat}
 /* ===== Booking ===== */
 .booking{background:linear-gradient(180deg,rgba(0,2,10,.45),rgba(0,2,10,.88)),url('/images/dragon-bg.jpg?v=2') center top/cover no-repeat;padding-top:40px}
-.gate-img{max-width:1060px;width:92%;margin:0 auto -34px;position:relative;z-index:2;display:block}
 .booking-frame{
   position:relative;margin-top:0;padding:56px 90px 60px;border:2px solid rgba(47,185,255,.85);border-radius:8px;
   background:rgba(0,2,10,.88);box-shadow:0 0 34px rgba(0,140,255,.5),inset 0 0 70px rgba(0,60,180,.22);
