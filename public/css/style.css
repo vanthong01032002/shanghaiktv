@@ -42,10 +42,8 @@ a{color:inherit;text-decoration:none}
 .topbar-inner{
   display:flex;justify-content:space-between;gap:16px;align-items:center;
   background:linear-gradient(90deg,#0038c8,#00a2ff 45%,#00c2ff 55%,#0038c8);
-  border-radius:0 0 18px 18px;padding:7px 28px;font-size:14px;color:#fff;
-  position:relative;z-index:0;
+  border-radius:0 0 22px 22px;padding:8px 30px;font-size:14px;color:#fff;
 }
-.topbar-inner::after{content:'';position:absolute;left:50%;bottom:-58px;width:168px;height:168px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(180deg,#00a2ff,#0038c8);z-index:-1}
 .topbar-item{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .tb-icon{background:#fff;color:#0077e6;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
 .main-nav{max-width:1240px;margin:0 auto;padding:10px 24px 0;display:flex;align-items:flex-start;justify-content:space-between;position:relative;min-height:86px}
@@ -361,7 +359,6 @@ html.js .reveal.visible{opacity:1;transform:none}
   .logo img{width:92px;height:92px}
   .logo{top:-30px}
   .main-nav{min-height:62px}
-  .topbar-inner::after{width:126px;height:126px;bottom:-44px}
   .topbar-inner{font-size:12px;padding:7px 14px}
   .topbar-item:first-child{display:none}
   .topbar-inner{justify-content:center}
