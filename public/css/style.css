@@ -87,7 +87,7 @@ a{color:inherit;text-decoration:none}
 .qr-card span{display:block;margin-top:9px;color:var(--gold-soft);font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ===== Titles & buttons ===== */
-.kicker-neon{font-family:var(--font-neon);font-weight:400;font-size:38px;letter-spacing:3px;color:rgba(16,60,110,.45);-webkit-text-stroke:1.3px #5cc9ff;text-shadow:0 0 16px rgba(0,150,255,.85),0 0 42px rgba(0,110,255,.55)}
+.kicker-neon{font-family:var(--font-neon);font-weight:300;font-size:30px;letter-spacing:4px;color:rgba(20,70,130,.35);-webkit-text-stroke:1.1px #6fd2ff;text-shadow:0 0 14px rgba(0,160,255,.9),0 0 38px rgba(0,120,255,.6)}
 .kicker-neon.big{font-size:42px}
 .kicker-neon.small{font-size:22px}
 .title-gold-serif{
@@ -214,6 +214,7 @@ a{color:inherit;text-decoration:none}
 .room-thumb-name{display:block;margin-top:16px;font-family:var(--font-display);font-weight:700;font-size:21px;color:#fff;text-shadow:0 0 12px var(--neon)}
 
 .about-sec{background:linear-gradient(180deg,rgba(0,2,10,.86),rgba(0,2,10,.62) 45%,rgba(0,2,10,.88)),url('/images/about-bg.jpg') center/cover no-repeat}
+.features-wide{grid-column:1/3;margin-top:6px}
 /* ===== Booking ===== */
 .booking{background:linear-gradient(180deg,rgba(0,2,10,.45),rgba(0,2,10,.88)),url('/images/dragon-bg.jpg?v=2') center top/cover no-repeat;padding-top:40px}
 .booking-frame{
