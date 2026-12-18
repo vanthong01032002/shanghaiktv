@@ -7,11 +7,15 @@ const site = {
     hours: '10:00 – 04:00 hằng ngày'
 };
 
-const branches = [1, 2, 3, 4].map((n) => ({
-    name: 'CN SHANGHAI ' + (n === 1 ? '1' : '2'),
-    address: site.address,
-    image: '/images/branch-' + n + '.jpg'
-}));
+const branches = [
+    { name: 'SHANGHAI KTV', address: '111 Đường số 9A, KDC Trung Sơn, Bình Hưng, TP.HCM', image: '/images/branch-1.jpg' },
+    { name: 'VIPCenter', address: '141 Đường số 9A, KDC Trung Sơn, Bình Hưng, TP.HCM', image: '/images/branch-vipcenter.webp' },
+    { name: 'DRAGONPALACE', address: '151 Đường số 9A, KDC Trung Sơn, Bình Hưng, TP.HCM', image: '/images/branch-dragonpalace.webp' },
+    { name: 'MATRIX KTV', address: '124 Đường số 9A, KDC Trung Sơn, Bình Hưng, TP.HCM', image: '/images/branch-matrix.webp' },
+    { name: 'MONACO KTV', address: '130 Đường số 9A, KDC Trung Sơn, Bình Hưng, TP.HCM', image: '/images/branch-monaco.webp' },
+    { name: 'BOSS VILLA', address: '132 Đường số 9A, KDC Trung Sơn, Bình Hưng, TP.HCM', image: '/images/branch-boss-villa.webp' },
+    { name: 'GÀ CỬU LONG KTV', address: '12-14 Đường số 9A, KDC Trung Sơn, Bình Hưng, TP.HCM', image: '/images/branch-2.jpg' }
+];
 
 const rooms = [
     {
