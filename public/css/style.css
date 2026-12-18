@@ -533,3 +533,16 @@ html{margin-top:0!important}
 @media(max-width:900px){
  .tiktok-grid{grid-template-columns:1fr!important;max-width:420px;margin-left:auto;margin-right:auto}
 }
+
+@media(max-width:900px){
+ .footer-logo{width:110px;height:110px;margin-top:-10px}
+ .footer-brand{font-size:30px;margin:12px 0 26px;letter-spacing:2px}
+ .footer-grid{grid-template-columns:1fr 1fr!important;gap:22px;padding:0 16px}
+ .footer-col h4{font-size:15px;margin-bottom:10px}
+ .footer-col h4.follow-title{margin-top:16px}
+ .footer-col p{font-size:13.5px;margin-bottom:6px;line-height:1.5}
+ .footer-col .branch-name{margin-top:10px}
+ .fanpage-box{grid-column:1/-1}
+ .fanpage-box iframe{height:260px!important}
+}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr 1fr!important;gap:16px}}
