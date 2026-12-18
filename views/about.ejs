@@ -13,5 +13,4 @@
 (function(){var hs=document.querySelectorAll('.article-body h2'),box=document.getElementById('tocList');
 hs.forEach(function(h,i){h.id='muc-'+(i+1);var a=document.createElement('a');a.href='#muc-'+(i+1);a.textContent=(i+1)+'. '+h.textContent;box.appendChild(a);});})();
 </script>
-<%- include('partials/cta') %>
 <%- include('partials/footer') %>
