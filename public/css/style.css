@@ -331,7 +331,7 @@ a{color:inherit;text-decoration:none}
 .fanpage-meta strong{display:block;font-family:var(--font-display);font-size:16px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .fanpage-meta span{font-size:13px;color:#e8eef7;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .fanpage-actions{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;justify-content:space-between;gap:10px}
-.fanpage-actions span{background:#fff;color:#111;border-radius:6px;padding:7px 16px;font-size:13.5px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.fanpage-actions span{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#111;border-radius:6px;padding:7px 16px;font-size:13.5px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .map-tab{
   display:inline-block;margin:64px auto 0;padding:14px 60px 10px;border:1.5px solid rgba(245,197,66,.85);border-bottom:none;border-radius:16px 16px 0 0;
   font-family:var(--font-display);font-weight:700;letter-spacing:2px;color:var(--gold-soft);background:rgba(0,2,10,.85);text-shadow:0 0 14px rgba(245,197,66,.8);
@@ -422,3 +422,4 @@ html.js .reveal.visible{opacity:1;transform:none}
   .room-panel{padding:40px 22px}
   .album-collage{grid-template-columns:repeat(2,1fr)}
 }
+.fanpage-btn-icon{width:18px;height:18px;border-radius:50%;object-fit:cover}
