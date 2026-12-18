@@ -592,3 +592,10 @@ html{margin-top:0!important}
  .qr-card img{width:100%;height:auto}
  .qr-card span{font-size:12px}
 }
+
+@media(max-width:900px){
+ .hero{min-height:auto!important;padding:118px 0 44px!important}
+ .hero-title{margin:0 0 10px!important}
+ .hero-sub{margin:0 auto 18px!important;line-height:1.55}
+ .hero-qr-title{margin-bottom:14px!important}
+}
