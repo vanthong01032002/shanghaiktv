@@ -712,3 +712,8 @@ html{margin-top:0!important}
 .room-card-body{display:flex;flex-direction:column;flex:1}
 .room-card-body p:not(.room-meta){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .room-card-body .btn-outline{margin-top:auto;align-self:flex-start}
+
+.btn-gold,.btn-outline{font-family:inherit;font-size:15px;line-height:1.2}
+.article-cta .btn-gold,.article-cta .btn-outline{padding:14px 28px}
+.article-body{overflow-wrap:break-word}
+.article-body p{max-width:100%}
