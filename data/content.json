@@ -8,7 +8,8 @@
     "hours": "10:00 – 04:00 hằng ngày",
     "logo": "/images/logo.jpg?v=2",
     "fanpage": "https://www.facebook.com/profile.php?id=61591788777612",
-    "mapEmbed": "https://www.google.com/maps?q=111+%C4%90%C6%B0%E1%BB%9Dng+s%E1%BB%91+9A,+Trung+S%C6%A1n,+B%C3%ACnh+Ch%C3%A1nh,+TP.HCM&output=embed"
+    "mapEmbed": "https://www.google.com/maps?q=111+%C4%90%C6%B0%E1%BB%9Dng+s%E1%BB%91+9A,+Trung+S%C6%A1n,+B%C3%ACnh+Ch%C3%A1nh,+TP.HCM&output=embed",
+    "favicon": ""
   },
   "slideshow": {
     "video": "",

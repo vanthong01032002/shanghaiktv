@@ -50,6 +50,8 @@ router.post('/slideshow',upload.fields([{name:'video'},{name:'poster'}]),(req,re
  c.slideshow.title=req.body.title;c.slideshow.subtitle=req.body.subtitle;content.save();res.redirect('/admin/slideshow?msg=Đã lưu')});
 router.get('/about',(req,res)=>res.render('admin/about',{c:content.load(),msg:req.query.msg}));
 router.post('/about',upload.single('image'),(req,res)=>{const c=content.load();Object.assign(c.about,req.body);if(req.file)c.about.image=fileUrl(req.file);content.save();res.redirect('/admin/about?msg=Đã lưu')});
+router.get('/logo',(req,res)=>res.render('admin/logo',{c:content.load(),msg:req.query.msg}));
+router.post('/logo',upload.any(),(req,res)=>{const c=content.load();for(const f of['logo','favicon']){const file=(req.files||[]).find(x=>x.fieldname===f);if(file)c.site[f]=fileUrl(file)}content.save();res.redirect('/admin/logo?msg=Đã lưu')});
 router.get('/settings',(req,res)=>res.render('admin/settings',{c:content.load(),msg:req.query.msg}));
 router.post('/settings',upload.any(),(req,res)=>{const c=content.load();
  for(const f of['name','address','hotline','email','hours','fanpage','mapEmbed'])c.site[f]=req.body[f];
