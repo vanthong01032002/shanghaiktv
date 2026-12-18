@@ -10,7 +10,8 @@
         <div class="admin-form__row"><label class="admin-form__label">Hotline</label><input class="admin-form__input" name="hotline" value="<%=c.site.hotline%>"></div>
         <div class="admin-form__row"><label class="admin-form__label">Email</label><input class="admin-form__input" name="email" value="<%=c.site.email%>"></div>
         <div class="admin-form__row"><label class="admin-form__label">Giờ mở cửa</label><input class="admin-form__input" name="hours" value="<%=c.site.hours%>"></div>
-        <div class="admin-form__row"><label class="admin-form__label">Link Fanpage Facebook (iframe footer)</label><input class="admin-form__input" name="fanpage" value="<%=c.site.fanpage%>"></div>
+        <div class="admin-form__row"><label class="admin-form__label">Link Fanpage Facebook (iframe footer tự tạo từ link này)</label><input class="admin-form__input" name="fanpage" value="<%=c.site.fanpage%>"></div>
+      <div class="admin-form__row"><label class="admin-form__label">Iframe Google Map (dán link nhúng bản đồ)</label><textarea class="admin-form__input admin-form__textarea" name="mapEmbed" rows="3"><%=c.site.mapEmbed||''%></textarea></div>
       </div>
       <div class="admin-card"><h3 class="admin-card__title">Logo & Icon mạng xã hội</h3>
         <img class="admin-preview-media admin-preview-media--logo" src="<%=c.site.logo%>" alt="Logo">

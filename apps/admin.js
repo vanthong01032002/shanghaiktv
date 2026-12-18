@@ -52,7 +52,7 @@ router.get('/about',(req,res)=>res.render('admin/about',{c:content.load(),msg:re
 router.post('/about',upload.single('image'),(req,res)=>{const c=content.load();Object.assign(c.about,req.body);if(req.file)c.about.image=fileUrl(req.file);content.save();res.redirect('/admin/about?msg=Đã lưu')});
 router.get('/settings',(req,res)=>res.render('admin/settings',{c:content.load(),msg:req.query.msg}));
 router.post('/settings',upload.any(),(req,res)=>{const c=content.load();
- for(const f of['name','address','hotline','email','hours','fanpage'])c.site[f]=req.body[f];
+ for(const f of['name','address','hotline','email','hours','fanpage','mapEmbed'])c.site[f]=req.body[f];
  c.site.hotlineRaw=(req.body.hotline||'').replace(/\D/g,'');
  for(const f of['facebook','youtube','instagram','tiktok','zalo'])c.socials[f]=req.body[f];
  for(const f of['logo','facebookIcon','youtubeIcon','instagramIcon','tiktokIcon']){const file=(req.files||[]).find(x=>x.fieldname===f);if(file){if(f==='logo')c.site.logo=fileUrl(file);else c.socials[f]=fileUrl(file)}}

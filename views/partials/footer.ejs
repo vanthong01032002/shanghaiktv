@@ -1,7 +1,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-glow"></div>
-  <img class="footer-logo" src="/images/logo.jpg?v=2" alt="Shanghai KTV">
+  <img class="footer-logo" src="<%= site.logo || '/images/logo.jpg?v=2' %>" alt="Shanghai KTV">
   <div class="footer-brand">SHANGHAI KARAOKE</div>
   <div class="footer-grid">
     <div class="footer-col">
@@ -29,7 +29,7 @@
   </div>
   <div class="map-tab">MAP CHỈ ĐƯỜNG</div>
   <div class="map-wrap">
-    <iframe title="Bản đồ Shanghai Karaoke" src="https://www.google.com/maps?q=111+%C4%90%C6%B0%E1%BB%9Dng+s%E1%BB%91+9A,+Trung+S%C6%A1n,+B%C3%ACnh+Ch%C3%A1nh,+TP.HCM&output=embed" loading="lazy"></iframe>
+    <iframe title="Bản đồ Shanghai Karaoke" src="<%= site.mapEmbed %>" loading="lazy"></iframe>
   </div>
 </footer>
 <div class="float-contact">
