@@ -14,7 +14,7 @@ const MODULES={
  qrs:{label:'Thẻ QR Slideshow',fields:[['label','Mô tả QR'],['link','Link khi bấm'],['image','Hình QR','file']]},
  criteria:{label:'Tiêu chí',fields:[['title','Tiêu đề'],['desc','Mô tả','textarea'],['icon','Hình icon','file'],['color','Màu (blue/gold)']]},
  branches:{label:'Chuỗi chi nhánh',fields:[['name','Tên chi nhánh'],['address','Địa chỉ'],['hotline','Hotline'],['desc','Mô tả trang trong','textarea'],['image','Hình ảnh','file']]},
- rooms:{label:'Danh mục phòng',fields:[['name','Tên phòng'],['capacity','Sức chứa'],['price','Giá'],['desc','Mô tả','textarea'],['image','Hình ảnh','file']]},
+ rooms:{label:'Danh mục phòng',fields:[['name','Tên phòng'],['capacity','Sức chứa'],['price','Giá'],['desc','Mô tả ngắn','textarea'],['content','Nội dung bài viết','textarea'],['image','Hình ảnh','file']]},
  album:{label:'Album ảnh',fields:[['title','Tiêu đề'],['image','Hình ảnh','file']]},
  videos:{label:'Video TikTok (MP4/MP3)',fields:[['title','Tiêu đề'],['file','File MP4/MP3','file'],['poster','Ảnh bìa','file']]},
  subscribers:{label:'Đăng ký nhận tin',fields:[['email','Email'],['phone','Số điện thoại'],['date','Ngày đăng ký']]},

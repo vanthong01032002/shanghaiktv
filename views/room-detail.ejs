@@ -1,16 +1,16 @@
 <%- include('partials/header') %>
 <%- include('partials/banner', { bannerTitle: room.name }) %>
-<section class="section">
-  <div class="container room-panel">
-    <div class="room-feature">
-      <img src="<%= room.image %>" alt="<%= room.name %>">
-      <div class="room-feature-text">
-        <h2 class="room-name-neon"><%= room.name %></h2>
-        <p class="room-meta">Sức chứa: <%= room.capacity %> · Giá: <%= room.price %></p>
-        <p><%= room.desc %></p>
-        <p>Địa chỉ: <%= site.address %><br>Hotline đặt phòng: <a href="tel:<%= site.hotlineRaw %>"><%= site.hotline %></a></p>
-        <a class="btn-gold" href="/lien-he">ĐẶT PHÒNG NÀY</a>
-      </div>
+<section class="section article-sec">
+  <div class="container article-wrap">
+    <nav class="breadcrumb"><a href="/">Trang chủ</a> / <a href="/hang-phong">Hạng phòng</a> / <span><%= room.name %></span></nav>
+    <h1 class="article-title"><%= room.name %> | SHANGHAI KARAOKE TRUNG SƠN</h1>
+    <p class="room-meta">Sức chứa: <%= room.capacity %> · Giá: <%= room.price %></p>
+    <img class="article-hero" src="<%= room.image %>" alt="<%= room.name %>">
+    <div class="article-toc"><strong>Mục lục</strong><ul id="articleToc"></ul></div>
+    <div class="article-body"><%- room.content || ('<p>'+room.desc+'</p>') %></div>
+    <div class="article-cta">
+      <a class="btn-gold" href="/lien-he">ĐẶT PHÒNG NÀY</a>
+      <a class="btn-outline" href="tel:<%= site.hotlineRaw %>">HOTLINE <%= site.hotline %></a>
     </div>
     <h3 class="title-gold-serif center small">PHÒNG KHÁC</h3>
     <div class="room-thumbs">
@@ -24,4 +24,8 @@
     </div>
   </div>
 </section>
+<script>
+(function(){var toc=document.getElementById('articleToc');if(!toc)return;
+document.querySelectorAll('.article-body h2').forEach(function(h,i){h.id='muc-'+i;var li=document.createElement('li');var a=document.createElement('a');a.href='#muc-'+i;a.textContent=h.textContent;li.appendChild(a);toc.appendChild(li)});})();
+</script>
 <%- include('partials/footer') %>
