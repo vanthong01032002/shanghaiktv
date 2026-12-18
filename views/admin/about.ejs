@@ -17,6 +17,10 @@
         <div class="admin-form__row"><label class="admin-form__label">Nội dung ưu đãi</label><textarea class="admin-form__input admin-form__textarea" name="promo" rows="3"><%=c.about.promo%></textarea></div>
       </div>
     </div>
+    <div class="admin-card"><h3 class="admin-card__title">Bài viết trang Giới thiệu (/gioi-thieu)</h3>
+        <div class="admin-form__row"><label class="admin-form__label">Tiêu đề bài viết (H1)</label><input class="admin-form__input" name="articleTitle" value="<%=c.about.articleTitle||''%>"></div>
+        <div class="admin-form__row"><label class="admin-form__label">Nội dung bài viết (HTML, dùng h2 cho mục lục tự động)</label><textarea class="admin-form__input admin-form__textarea" name="article" rows="12"><%=c.about.article||''%></textarea></div>
+      </div>
     <div class="admin-form__actions"><button class="admin-btn admin-btn--green" type="submit">Lưu</button></div>
   </form>
 </section>
