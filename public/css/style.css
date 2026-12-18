@@ -477,3 +477,5 @@ html{margin-top:0!important}
 .article-body h2{font-family:'Cormorant Garamond',serif;font-size:30px;color:#ffd968;margin:34px 0 12px;line-height:1.25}
 .article-body img{width:100%;border-radius:14px;margin:18px 0}
 .article-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.page-banner{background:radial-gradient(ellipse at 50% 0%,rgba(0,87,255,.28),transparent 60%),linear-gradient(180deg,#01040f,#000208)!important}
+.page-banner::before,.page-banner::after{opacity:.25!important}
