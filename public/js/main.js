@@ -86,3 +86,14 @@ window.googleTranslateElementInit = function () {
     });
   });
 })();
+
+// Ẩn hẳn thanh Google Dịch
+(function () {
+  const hideBar = () => {
+    document.querySelectorAll('.goog-te-banner-frame,.VIpgJd-ZVi9od-ORHb').forEach((el) => el.remove());
+    document.body.style.top = '0px';
+    document.documentElement.style.marginTop = '0px';
+  };
+  new MutationObserver(hideBar).observe(document.body, { childList: true });
+  setInterval(hideBar, 800);
+})();
