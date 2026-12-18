@@ -95,3 +95,29 @@ textarea.rich { min-height: 320px; }
 .admin-main{max-width:none!important;width:100%}
 .admin-panel{max-width:none!important;width:100%}
 .admin-form{max-width:none!important;width:100%}
+
+/* Dashboard kiểu NASANI admin */
+.nasani-dash{display:grid;gap:22px}
+.nasani-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;background:#fff;border:1px solid #e3eaf3;border-radius:10px;padding:18px}
+.nasani-box{display:flex;gap:16px;align-items:center;border:1px solid #d8dee8;border-radius:8px;padding:14px;text-decoration:none;color:#475569;background:#fff}
+.nasani-box strong{display:block;color:#334155;margin-top:3px}
+.nasani-box__icon{width:64px;height:64px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:28px}
+.nasani-stats-row{display:grid;grid-template-columns:2fr 1fr;gap:22px}
+.nasani-stats-row--half{grid-template-columns:1fr 1fr}
+.nasani-card{background:#fff;border:1px solid #e3eaf3;border-radius:10px;padding:22px;box-shadow:0 4px 16px rgba(8,61,110,.05)}
+.nasani-card h3{margin:0;font-size:19px;color:#475569}
+.nasani-card p{margin:6px 0 18px;color:#94a3b8;font-size:13.5px}
+.nasani-filter form{display:flex;gap:18px;flex-wrap:wrap}
+.nasani-filter select{flex:1;min-width:180px;padding:12px;border:1px solid #cbd5e1;border-radius:7px;background:#fff}
+.nasani-filter button{background:#22c55e;color:#fff;border:0;border-radius:7px;padding:0 28px;font-weight:700;cursor:pointer}
+.nasani-counts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:22px}
+.nasani-counts a{border:1px solid #e2e8f0;border-radius:9px;padding:14px;text-decoration:none;color:#475569;text-align:center}
+.nasani-counts strong{display:block;font-size:26px;color:#0b5fa5}
+.nasani-ip{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #eef2f7}
+.nasani-ip a{flex:1;color:#475569;text-decoration:none;font-weight:600}
+.nasani-ip strong{color:#dc2626}
+.nasani-quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nasani-quick a{border:1px solid #e2e8f0;border-radius:8px;padding:13px;text-decoration:none;color:#334155;font-weight:600;text-align:center}
+.nasani-quick a:hover{border-color:#0b5fa5;color:#0b5fa5}
+@media(max-width:1100px){.nasani-boxes{grid-template-columns:1fr 1fr}.nasani-stats-row,.nasani-stats-row--half{grid-template-columns:1fr}}
+@media(max-width:600px){.nasani-boxes{grid-template-columns:1fr}}
