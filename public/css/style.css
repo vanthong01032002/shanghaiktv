@@ -321,14 +321,17 @@ a{color:inherit;text-decoration:none}
 .copyright{font-size:14px;color:var(--muted)}
 .copyright a{color:var(--gold-soft)}
 .footer-links a{color:var(--neon-soft)}
-.fanpage-box{border:1.5px solid rgba(245,197,66,.75);border-radius:18px;padding:22px;box-shadow:0 0 26px rgba(245,197,66,.25);align-self:start}
-.fanpage-card img:first-child{border-radius:12px;height:190px;width:100%;object-fit:cover}
-.fanpage-meta{display:flex;gap:12px;align-items:center;margin:14px 0}
-.fanpage-ava{width:52px;height:52px;border-radius:50%;object-fit:cover}
-.fanpage-meta strong{display:block;font-family:var(--font-display);font-size:15px;color:#fff}
-.fanpage-meta span{font-size:13px;color:var(--muted)}
-.fanpage-actions{display:flex;justify-content:space-between;gap:10px}
-.fanpage-actions span{background:#fff;color:#111;border-radius:6px;padding:6px 14px;font-size:13.5px;font-weight:600}
+.fanpage-box{position:relative;border:2px solid transparent;border-radius:20px;padding:26px 20px 20px;align-self:start;background:linear-gradient(rgba(0,3,18,.92),rgba(0,3,18,.92)) padding-box,linear-gradient(120deg,#2fb9ff,#f5c542) border-box;box-shadow:0 0 28px rgba(0,140,255,.35)}
+.fanpage-box h4{position:absolute;top:-15px;left:20px;margin:0;padding:0 12px;background:#000208;color:#ffd968;font-family:var(--font-display);font-size:19px;letter-spacing:1px;text-shadow:0 0 12px rgba(245,197,66,.8)}
+.fanpage-card{position:relative;border-radius:14px;overflow:hidden}
+.fanpage-card>img:first-child{height:250px;width:100%;object-fit:cover;display:block}
+.fanpage-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 42%,transparent 62%,rgba(0,0,0,.35))}
+.fanpage-meta{position:absolute;top:14px;left:14px;right:14px;z-index:2;display:flex;gap:12px;align-items:center;text-align:left}
+.fanpage-ava{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#000;flex:none}
+.fanpage-meta strong{display:block;font-family:var(--font-display);font-size:16px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.fanpage-meta span{font-size:13px;color:#e8eef7;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.fanpage-actions{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;justify-content:space-between;gap:10px}
+.fanpage-actions span{background:#fff;color:#111;border-radius:6px;padding:7px 16px;font-size:13.5px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .map-tab{
   display:inline-block;margin:64px auto 0;padding:14px 60px 10px;border:1.5px solid rgba(245,197,66,.85);border-bottom:none;border-radius:16px 16px 0 0;
   font-family:var(--font-display);font-weight:700;letter-spacing:2px;color:var(--gold-soft);background:rgba(0,2,10,.85);text-shadow:0 0 14px rgba(245,197,66,.8);
