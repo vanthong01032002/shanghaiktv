@@ -15,6 +15,17 @@ function restoreImages() {
         fs.writeFileSync(path.join(dst, name), Buffer.from(fs.readFileSync(path.join(src, f), 'utf8'), 'base64'));
         n++;
     }
+    const vsrc = path.join(__dirname, '..', 'assets', 'videos');
+    const vdst = path.join(__dirname, '..', 'public', 'videos');
+    if (fs.existsSync(vsrc)) {
+        fs.mkdirSync(vdst, { recursive: true });
+        for (const f of fs.readdirSync(vsrc)) {
+            if (!f.endsWith('.b64.txt')) continue;
+            const name = f.replace(/\.b64\.txt$/, '');
+            fs.writeFileSync(path.join(vdst, name), Buffer.from(fs.readFileSync(path.join(vsrc, f), 'utf8'), 'base64'));
+            n++;
+        }
+    }
     return n;
 }
 
