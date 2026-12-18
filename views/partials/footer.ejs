@@ -10,6 +10,11 @@
       <p>Hotline: <%= site.hotline %></p>
       <p>Email: <%= site.email %></p>
       <p>Giờ mở cửa: <%= site.hours %></p>
+      <h4 class="follow-title">ĐĂNG KÝ NHẬN TIN</h4>
+      <form class="newsletter-form" method="post" action="/dang-ky-nhan-tin">
+        <input type="email" name="email" placeholder="Email của bạn" required>
+        <button type="submit">Đăng ký</button>
+      </form>
       <h4 class="follow-title">FOLLOW US</h4>
       <div class="socials">
         <a href="<%=content.socials.facebook%>" target="_blank" rel="noopener" aria-label="Facebook" class="soc fb"><% if(content.socials.facebookIcon){%><img src="<%=content.socials.facebookIcon%>" alt="Facebook"><%}else{%>f<%}%></a>

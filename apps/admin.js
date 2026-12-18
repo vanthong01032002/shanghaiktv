@@ -17,6 +17,7 @@ const MODULES={
  rooms:{label:'Danh mục phòng',fields:[['name','Tên phòng'],['capacity','Sức chứa'],['price','Giá'],['desc','Mô tả','textarea'],['image','Hình ảnh','file']]},
  album:{label:'Album ảnh',fields:[['title','Tiêu đề'],['image','Hình ảnh','file']]},
  videos:{label:'Video TikTok (MP4/MP3)',fields:[['title','Tiêu đề'],['file','File MP4/MP3','file'],['poster','Ảnh bìa','file']]},
+ subscribers:{label:'Đăng ký nhận tin',fields:[['email','Email'],['phone','Số điện thoại'],['date','Ngày đăng ký']]},
  news:{label:'Tin tức',fields:[['title','Tiêu đề'],['day','Ngày (14)'],['month','Tháng (Tháng 12, 2026)'],['excerpt','Mô tả ngắn','textarea'],['content','Nội dung','textarea'],['image','Hình ảnh','file']]}
 };
 router.get('/login',(req,res)=>res.render('admin/login',{error:req.query.error}));

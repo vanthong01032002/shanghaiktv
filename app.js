@@ -63,6 +63,7 @@ app.use('/admin', require('./apps/admin'));
 
 // Nhận đặt phòng / liên hệ — ghi thẳng bảng bookings trong MySQL,
 // DB chưa sẵn sàng thì dự phòng data/bookings.json (không mất khách).
+app.post('/dang-ky-nhan-tin',(req,res)=>{const ct=require('./lib/content');const c=ct.load();c.subscribers=c.subscribers||[];const email=(req.body.email||'').trim();if(email&&!c.subscribers.some(x=>x.email===email))c.subscribers.push({id:Math.max(0,...c.subscribers.map(x=>x.id||0))+1,email,phone:req.body.phone||'',date:new Date().toLocaleString('vi-VN')});ct.save();res.redirect('/?nhantin=1')});
 app.post('/dat-phong', loginLimiter, async (req, res, next) => {
     try {
         await repo.saveBooking(req.body);
