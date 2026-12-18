@@ -605,3 +605,9 @@ html{margin-top:0!important}
  .news-list{display:block!important;overflow:visible!important}
  .news-item{flex:none!important}
 }
+
+@media(min-width:901px){
+ .tiktok-row{display:grid!important;grid-template-columns:repeat(3,1fr);overflow:visible!important}
+ .tiktok-row>*{flex:none!important}
+ .qr-row{overflow:visible}
+}
