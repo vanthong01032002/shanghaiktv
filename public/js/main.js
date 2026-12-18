@@ -49,12 +49,6 @@ if (branchGrid) {
 // Video TikTok tự chạy tắt tiếng, bấm loa để bật tiếng
 document.querySelectorAll('.tiktok-card').forEach((card) => {
   const video = card.querySelector('.tiktok-video');
-  const btn = card.querySelector('.tiktok-sound');
   if (!video) return;
   video.play().catch(() => {});
-  if (btn) btn.addEventListener('click', () => {
-    video.muted = !video.muted;
-    btn.textContent = video.muted ? '🔇' : '🔊';
-    if (!video.muted) video.play().catch(() => {});
-  });
 });
