@@ -518,3 +518,8 @@ html{margin-top:0!important}
  .room-thumbs::-webkit-scrollbar{display:none}
  .room-thumb{flex:0 0 calc(50% - 7px);scroll-snap-align:start}
 }
+
+@media(max-width:900px){
+ .booking{padding-left:14px;padding-right:14px}
+ .booking-frame{width:100%;max-width:100%;margin:0 auto;padding:34px 18px;box-sizing:border-box}
+}
