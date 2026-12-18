@@ -90,3 +90,8 @@ textarea.rich { min-height: 320px; }
 .admin-check{display:flex;gap:8px;align-items:center;margin:8px 0 14px;font-size:14px}
 .admin-panel .admin-form__actions{margin-top:4px}
 @media(max-width:900px){.admin-grid-2{grid-template-columns:1fr}}
+
+/* Panel full chiều ngang như NASANI admin */
+.admin-main{max-width:none!important;width:100%}
+.admin-panel{max-width:none!important;width:100%}
+.admin-form{max-width:none!important;width:100%}
