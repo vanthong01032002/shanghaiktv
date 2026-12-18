@@ -554,3 +554,16 @@ html{margin-top:0!important}
  .news-list::-webkit-scrollbar{display:none}
  .news-item{flex:0 0 86%;scroll-snap-align:start}
 }
+
+/* Mobile: keep Google Translate visible right of centred logo (nav-right was display:none) */
+@media(max-width:900px){
+ .nav-right{display:block!important}
+ .nav-right>li:not(.lang-wrap){display:none!important}
+ .lang-flag{background:rgba(0,20,50,.65);border:1px solid rgba(47,185,255,.7);border-radius:8px;padding:7px 9px;color:#fff;line-height:1}
+ .lang-flag svg{vertical-align:middle}
+}
+
+.tiktok-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:22px;padding-bottom:10px}
+.tiktok-grid::-webkit-scrollbar{display:none}
+.tiktok-grid>*{flex:0 0 calc((100% - 44px)/3);scroll-snap-align:start}
+@media(max-width:900px){.tiktok-grid{max-width:none}.tiktok-grid>*{flex:0 0 78%}}
