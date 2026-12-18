@@ -505,3 +505,10 @@ html{margin-top:0!important}
  .qr-row::-webkit-scrollbar{display:none}
  .qr-card{flex:0 0 72%;scroll-snap-align:center}
 }
+
+@media(max-width:900px){
+ .branch-card{flex-basis:82%!important}
+ .branch-card img{height:300px!important;object-fit:cover}
+ .branch-card__body{min-height:118px}
+}
+@media(max-width:560px){.branch-card img{height:280px!important}}
