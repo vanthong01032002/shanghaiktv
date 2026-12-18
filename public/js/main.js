@@ -112,3 +112,11 @@ function step(d){var c=r.querySelector('.qr-card');var w=c?c.offsetWidth+14:220;
 var p=document.getElementById('qrPrev'),n=document.getElementById('qrNext');
 if(p)p.addEventListener('click',function(){step(-1)});
 if(n)n.addEventListener('click',function(){step(1)});})();
+
+(function(){var r=document.querySelector('.room-thumbs');if(!r)return;var paused=false,timer;
+function go(){if(paused||window.innerWidth>900)return;var c=r.querySelector('.room-thumb');var w=c?c.offsetWidth+14:200;
+ if(r.scrollLeft+r.clientWidth>=r.scrollWidth-10)r.scrollTo({left:0,behavior:'smooth'});
+ else r.scrollBy({left:w,behavior:'smooth'});}
+timer=setInterval(go,3000);
+['pointerdown','touchstart','mouseenter'].forEach(function(e){r.addEventListener(e,function(){paused=true},{passive:true})});
+['pointerup','touchend','mouseleave'].forEach(function(e){r.addEventListener(e,function(){setTimeout(function(){paused=false},2500)},{passive:true})});})();

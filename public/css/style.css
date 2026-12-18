@@ -512,3 +512,9 @@ html{margin-top:0!important}
  .branch-card__body{min-height:118px}
 }
 @media(max-width:560px){.branch-card img{height:280px!important}}
+
+@media(max-width:900px){
+ .room-thumbs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:14px}
+ .room-thumbs::-webkit-scrollbar{display:none}
+ .room-thumb{flex:0 0 calc(50% - 7px);scroll-snap-align:start}
+}
