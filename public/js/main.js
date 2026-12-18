@@ -16,20 +16,26 @@ document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 // Dự phòng: nếu IntersectionObserver không chạy, vẫn hiện nội dung sau 2,5 giây
 setTimeout(() => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible')), 2500);
 
-// Chi nhánh tự lướt qua phải mỗi 3 giây, hết vòng quay lại đầu
-const branchGrid = document.querySelector('.branch-grid');
+// Chuỗi chi nhánh: nhân đôi thẻ để lướt vòng, tự lướt phải 3s, nút trái/phải
+const branchGrid = document.getElementById('branchGrid');
 if (branchGrid) {
-  let branchTimer = setInterval(slideBranch, 3000);
-  function slideBranch() {
-    const card = branchGrid.querySelector(':scope > *');
-    if (!card) return;
-    const step = card.offsetWidth + 22;
-    if (branchGrid.scrollLeft + branchGrid.clientWidth >= branchGrid.scrollWidth - 8) {
-      branchGrid.scrollTo({ left: 0, behavior: 'smooth' });
-    } else {
-      branchGrid.scrollBy({ left: step, behavior: 'smooth' });
-    }
+  branchGrid.innerHTML += branchGrid.innerHTML;
+  branchGrid.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+  const step = () => branchGrid.querySelector(':scope > *').offsetWidth + 22;
+  const half = () => branchGrid.scrollWidth / 2;
+  function slideBranch(dir) {
+    branchGrid.scrollBy({ left: dir * step(), behavior: 'smooth' });
+    setTimeout(() => {
+      if (branchGrid.scrollLeft >= half()) branchGrid.scrollLeft -= half();
+      if (branchGrid.scrollLeft < 0) branchGrid.scrollLeft += half();
+    }, 650);
   }
+  let branchTimer = setInterval(() => slideBranch(1), 3000);
+  const restart = () => { clearInterval(branchTimer); branchTimer = setInterval(() => slideBranch(1), 3000); };
+  const prev = document.getElementById('branchPrev');
+  const next = document.getElementById('branchNext');
+  if (prev) prev.addEventListener('click', () => { slideBranch(-1); restart(); });
+  if (next) next.addEventListener('click', () => { slideBranch(1); restart(); });
   ['pointerdown','touchstart','mouseenter'].forEach(ev => branchGrid.addEventListener(ev, () => clearInterval(branchTimer), { passive: true }));
-  branchGrid.addEventListener('mouseleave', () => { clearInterval(branchTimer); branchTimer = setInterval(slideBranch, 3000); });
+  branchGrid.addEventListener('mouseleave', restart);
 }
