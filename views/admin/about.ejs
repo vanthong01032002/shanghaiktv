@@ -1,0 +1,11 @@
+<%- include('layout-top') %><h1>Về chúng tôi</h1>
+<form class="form" method="post" action="/admin/about" enctype="multipart/form-data">
+<label>Dòng nhỏ (kicker)<input name="kicker" value="<%=c.about.kicker%>"></label>
+<label>Tiêu đề<input name="title" value="<%=c.about.title%>"></label>
+<label>Mô tả<textarea name="desc" rows="4"><%=c.about.desc%></textarea></label>
+<label>Nội dung<textarea name="content" rows="6"><%=c.about.content%></textarea></label>
+<label>Hình ảnh<input type="file" name="image" accept="image/*"><img class="preview" src="<%=c.about.image%>"></label>
+<label>Tiêu đề ưu đãi<input name="promoTitle" value="<%=c.about.promoTitle%>"></label>
+<label>Nội dung ưu đãi<textarea name="promo" rows="3"><%=c.about.promo%></textarea></label>
+<button class="btn">Lưu</button></form>
+<%- include('layout-bottom') %>

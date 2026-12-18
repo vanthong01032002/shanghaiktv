@@ -2,14 +2,14 @@
 
 <!-- HERO -->
 <section class="hero">
+  <% if(content.slideshow.video){ %><video class="hero-video" src="<%=content.slideshow.video%>" poster="<%=content.slideshow.poster%>" autoplay muted loop playsinline></video><div class="hero-shade"></div><% } %>
   <div class="hero-content">
-    <h1 class="hero-title">SHANGHAI</h1>
-    <p class="hero-sub">Shanghai mở ra không gian giải trí riêng tư, sang trọng và đầy cuốn hút – nơi âm nhạc thăng hoa, ánh sáng mê hoặc và cảm xúc hòa nhịp, mang đến những khoảnh khắc đáng nhớ trong từng cuộc vui.</p>
+    <h1 class="hero-title"><%=content.slideshow.title%></h1>
+    <p class="hero-sub"><%=content.slideshow.subtitle%></p>
     <div class="hero-qr-title">KHÁM PHÁ NGAY TẠI</div>
     <div class="qr-row">
-      <% const qrs = [['Shanghai Map','/images/qr-1.jpg'],['We chat Shanghai','/images/qr-2.jpg'],['Zalo Shanghai','/images/qr-3.jpg'],['Shanghai@gmail...','/images/qr-4.jpg'],[site.hotline.replace(/ /g,''),'/images/qr-5.jpg']]; %>
-      <% qrs.forEach(function(q){ %>
-      <div class="qr-card"><img src="<%= q[1] %>" alt="QR <%= q[0] %>"><span><%= q[0] %></span></div>
+      <% content.qrs.forEach(function(q){ %>
+      <a class="qr-card" href="<%= q.link || '#' %>"><img src="<%= q.image %>" alt="QR <%= q.label %>"><span><%= q.label %></span></a>
       <% }) %>
     </div>
   </div>
@@ -19,18 +19,18 @@
 <section class="section about about-sec">
   <div class="container about-grid">
     <div class="about-text reveal">
-      <div class="kicker-neon">VỀ CHÚNG TÔI</div>
-      <h2 class="title-gold-serif">SHANGHAI</h2>
-      <p>Karaoke Shanghai là điểm hẹn giải trí đầy cuốn hút, nơi hội tụ vẻ đẹp sang trọng, không gian hiện đại và những trải nghiệm âm nhạc đầy cảm xúc. Lấy cảm hứng từ sự hoa lệ và nhịp sống sôi động của Thượng Hải, Shanghai mang đến một phong cách KTV khác biệt, thời thượng và đầy ấn tượng.</p>
+      <div class="kicker-neon"><%=content.about.kicker%></div>
+      <h2 class="title-gold-serif"><%=content.about.title%></h2>
+      <p><%=content.about.desc%> <%=content.about.content%><!-- điểm hẹn giải trí đầy cuốn hút, nơi hội tụ vẻ đẹp sang trọng, không gian hiện đại và những trải nghiệm âm nhạc đầy cảm xúc. Lấy cảm hứng từ sự hoa lệ và nhịp sống sôi động của Thượng Hải, Shanghai mang đến một phong cách KTV khác biệt, thời thượng và đầy --></p>
       <a class="btn-outline" href="/gioi-thieu">KHÁM PHÁ THÊM <span>⟶</span></a>
     </div>
     <div class="about-media reveal">
-      <img class="about-main-img" src="/images/about-main.jpg" alt="Không gian phòng hát Shanghai">
+      <img class="about-main-img" src="<%=content.about.image%>" alt="Không gian phòng hát Shanghai">
     </div>
     <div class="about-side reveal">
       <div class="promo-box">
-        <div class="promo-title">ƯU ĐÃI HẤP DẪN</div>
-        <p>Đi nhóm 4 người book bàn trước tặng rượu</p>
+        <div class="promo-title"><%=content.about.promoTitle%></div>
+        <p><%=content.about.promo%></p>
       </div>
       <div class="kicker-neon big">LIÊN HỆ</div>
       <p class="about-hotline">Hotline: <a href="tel:<%= site.hotlineRaw %>"><%= site.hotline.replace(/ /g,'') %></a></p>
@@ -41,10 +41,9 @@
       </div>
     </div>
     <div class="features features-wide">
-        <div class="feature"><div class="feature-icon blue"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="24" r="15"/><circle cx="32" cy="24" r="10.5" stroke-dasharray="3 4"/><path d="M32 17.5l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7z" fill="currentColor" stroke="none"/><path d="M22 36l-5 20 10-5 5 8 5-8 10 5-5-20"/></svg></div><span class="blue">DỊCH VỤ ĐẲNG CẤP</span></div>
-        <div class="feature"><div class="feature-icon gold"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22a6 6 0 0 0 0 12v10a4 4 0 0 0 4 4h40a4 4 0 0 0 4-4V34a6 6 0 0 1 0-12V12a4 4 0 0 0-4-4H12a4 4 0 0 0-4 4z" transform="rotate(-8 32 32)"/><circle cx="25" cy="24" r="3.4"/><circle cx="40" cy="40" r="3.4"/><path d="M41 21L24 43"/></svg></div><span class="gold">NHIỀU ƯU ĐÃI</span></div>
-        <div class="feature"><div class="feature-icon blue"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="20" r="8"/><path d="M14 52c1.5-9 8-14 16-14s14.5 5 16 14"/><path d="M44 34l7-7M48 24l4 4-6 6-4-4z"/><path d="M10 12l1.2 3L14 16l-2.8 1L10 20l-1.2-3L6 16l2.8-1zM52 6l1 2.4L55.5 9.5 53 10.5 52 13l-1-2.5L48.5 9.5 51 8.4z" fill="currentColor" stroke="none"/></svg></div><span class="blue">KTV TUYỂN CHỌN</span></div>
-        <div class="feature"><div class="feature-icon gold"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="10" width="28" height="17" rx="2"/><path d="M26 34h12M32 27v7"/><path d="M10 44v-6a4 4 0 0 1 8 0v2h28v-2a4 4 0 0 1 8 0v6a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M14 52v4M50 52v4M6 20h4M54 20h4M8 14v12M56 14v12"/></svg></div><span class="gold">KHÔNG GIAN SANG</span></div>
+      <% content.criteria.forEach(function(c){ %>
+        <div class="feature"><div class="feature-icon <%=c.color||'blue'%>"><% if(c.icon){%><img src="<%=c.icon%>" alt="<%=c.title%>"><%}else{%><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="32" cy="26" r="14"/><path d="M22 38l-5 18 10-5 5 7 5-7 10 5-5-18"/></svg><%}%></div><span class="<%=c.color||'blue'%>"><%=c.title%></span><% if(c.desc){%><p class="feature-desc"><%=c.desc%></p><%}%></div>
+      <% }) %>
       </div>
   </div>
 </section>
@@ -66,7 +65,7 @@
     </div>
     <div class="branch-grid" id="branchGrid">
       <% branches.forEach(function(b){ %>
-      <a class="branch-card reveal" href="/lien-he">
+      <a class="branch-card reveal" href="/chi-nhanh/<%= b.slug %>">
         <img src="<%= b.image %>" alt="<%= b.name %>">
         <div class="branch-info">
           <h3><%= b.name %></h3>
@@ -137,11 +136,7 @@
 <!-- ALBUM -->
 <section class="section album-sec">
   <div class="album-collage">
-    <img class="al al1" src="/images/album-1.jpg" alt="Album Shanghai">
-    <img class="al al2" src="/images/album-2.jpg" alt="Album Shanghai">
-    <img class="al al3" src="/images/album-3.jpg" alt="Album Shanghai">
-    <img class="al al4" src="/images/album-4.jpg" alt="Album Shanghai">
-    <img class="al al5" src="/images/album-5.jpg" alt="Album Shanghai">
+    <% album.slice(0,5).forEach(function(a,i){ %><img class="al al<%=i+1%>" src="<%=a.image||a%>" alt="<%=a.title||'Album Shanghai'%>"><% }) %>
     <div class="album-badge" aria-hidden="true">
       <svg viewBox="0 0 200 200">
         <defs><path id="badgeCircle" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
@@ -156,9 +151,7 @@
         <path d="M100 78 L106 94 L122 100 L106 106 L100 122 L94 106 L78 100 L94 94 Z" fill="#0038c8"/>
       </svg>
     </div>
-    <img class="al al6" src="/images/album-6.jpg" alt="Album Shanghai">
-    <img class="al al7" src="/images/album-7.jpg" alt="Album Shanghai">
-    <img class="al al8" src="/images/album-8.jpg" alt="Album Shanghai">
+    <% album.slice(5,8).forEach(function(a,i){ %><img class="al al<%=i+6%>" src="<%=a.image||a%>" alt="<%=a.title||'Album Shanghai'%>"><% }) %>
   </div>
   <div class="center"><a class="btn-outline" href="/album">XEM TOÀN BỘ ALBUM <span>⟶</span></a></div>
 </section>
@@ -168,10 +161,10 @@
   <div class="ghost-title">SHANGHAI</div>
   <h2 class="title-gold-serif center">VIDEO TIKTOK</h2>
   <div class="tiktok-row container">
-    <% [1,2,3].forEach(function(n){ %>
-    <div class="tiktok-card reveal <%= n===2 ? 'mid' : '' %>">
-      <video class="tiktok-video" src="/videos/tiktok-<%= n %>.mp4" poster="/images/tiktok-<%= n %>.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          </div>
+    <% content.videos.slice(0,3).forEach(function(v,i){ %>
+    <div class="tiktok-card reveal <%= i===1 ? 'mid' : '' %>">
+      <% if(/\.mp3$/i.test(v.file)){ %><img src="<%=v.poster%>" alt="<%=v.title%>"><audio src="<%=v.file%>" autoplay muted loop></audio><% }else{ %><video class="tiktok-video" src="<%=v.file%>" poster="<%=v.poster%>" autoplay muted loop playsinline preload="metadata"></video><% } %>
+    </div>
     <% }) %>
   </div>
 </section>

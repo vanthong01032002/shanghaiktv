@@ -9,7 +9,8 @@ try {
     const n = require('./scripts/restore-images').restoreImages();
     if (n) console.log('Đã đồng bộ ' + n + ' ảnh vào public/images');
 } catch (e) { console.error('Khôi phục ảnh lỗi:', e.message); }
-const repo = require('./lib/repo'); // MySQL (database.sql), tự dự phòng data/site.js khi chưa có DB
+const repo = require('./lib/repo');
+const contentStore = require('./lib/content');
 
 const app = express();
 app.set('trust proxy', 1);
@@ -25,8 +26,9 @@ app.use(sameOriginGuard);
 
 app.use(async (req, res, next) => {
     try {
-        req.content = await repo.getContent();
-        res.locals.site = req.content.site;
+        const c = contentStore.load();
+        req.content = { ...c, site: c.site, priceRows: c.rooms.map(r=>({room:r.name,capacity:r.capacity,note:r.desc,price:r.price})) };
+        res.locals.site = c.site; res.locals.content = c;
     } catch (err) { next(err); return; }
     res.locals.path = req.path;
     next();
@@ -56,6 +58,8 @@ app.get('/tin-tuc/:slug', (req, res) => {
     res.render('news-detail', { title: post.title + ' | SHANGHAI KARAOKE', post, news });
 });
 app.get('/lien-he', page('contact', 'Liên hệ đặt phòng | SHANGHAI KARAOKE'));
+app.get('/chi-nhanh/:slug', (req,res)=>{const b=req.content.branches.find(x=>x.slug===req.params.slug);if(!b)return res.status(404).render('404',{title:'Không tìm thấy trang'});res.render('branch-detail',{title:b.name+' | SHANGHAI KARAOKE',branch:b,branches:req.content.branches,rooms:req.content.rooms,news:req.content.news,album:req.content.album,priceRows:req.content.priceRows})});
+app.use('/admin', require('./apps/admin'));
 
 // Nhận đặt phòng / liên hệ — ghi thẳng bảng bookings trong MySQL,
 // DB chưa sẵn sàng thì dự phòng data/bookings.json (không mất khách).

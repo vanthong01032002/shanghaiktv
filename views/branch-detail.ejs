@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<section class="page-banner"><div class="container"><div class="kicker-neon">CHUỖI CHI NHÁNH</div><h1 class="title-gold-serif"><%=branch.name%></h1></div></section>
+<section class="section"><div class="container room-panel">
+  <div class="room-feature reveal visible"><img src="<%=branch.image%>" alt="<%=branch.name%>">
+    <div class="room-feature-text"><h3 class="room-name-neon"><%=branch.name%></h3>
+      <p>◉ <%=branch.address%></p><p>Hotline: <a href="tel:<%=(branch.hotline||'').replace(/\D/g,'')%>"><%=branch.hotline%></a></p>
+      <p><%=branch.desc%></p>
+      <a class="btn-outline" href="/lien-he">ĐẶT PHÒNG <span>⟶</span></a>
+    </div></div>
+  <div class="room-thumbs"><% branches.forEach(function(b){ %><a class="room-thumb" href="/chi-nhanh/<%=b.slug%>"><img src="<%=b.image%>" alt="<%=b.name%>"><span class="room-thumb-name"><%=b.name%></span></a><% }) %></div>
+</div></section>
+<%- include('partials/footer') %>

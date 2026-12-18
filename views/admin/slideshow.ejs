@@ -1,0 +1,11 @@
+<%- include('layout-top') %><h1>Slideshow hero</h1>
+<form class="form" method="post" action="/admin/slideshow" enctype="multipart/form-data">
+<label>Video MP4 chạy nền hero (tự chạy tắt tiếng như 90S House)<input type="file" name="video" accept="video/mp4,video/*">
+<% if(c.slideshow.video){%><small>Hiện tại: <%=c.slideshow.video%></small><video class="preview" src="<%=c.slideshow.video%>" controls muted></video>
+<label class="check"><input type="checkbox" name="clearVideo" value="1"> Bỏ video, dùng ảnh nền</label><%}%></label>
+<label>Ảnh nền / poster<input type="file" name="poster" accept="image/*"><img class="preview" src="<%=c.slideshow.poster%>"></label>
+<label>Tiêu đề hero<input name="title" value="<%=c.slideshow.title%>"></label>
+<label>Mô tả hero<textarea name="subtitle" rows="4"><%=c.slideshow.subtitle%></textarea></label>
+<button class="btn">Lưu</button></form>
+<p class="note">Thẻ QR nhập ở mục <a href="/admin/qrs">Thẻ QR</a>: hình QR + mô tả + link.</p>
+<%- include('layout-bottom') %>

@@ -1,0 +1,5 @@
+<%- include('layout-top') %>
+<h1>Tổng quan</h1><div class="cards">
+<% Object.entries(modules).forEach(function([k,m]){ %><a class="card" href="/admin/<%=k%>"><strong><%=c[k].length%></strong><span><%=m.label%></span></a><% }) %>
+</div><p class="note">Chọn mục ở menu trái để thêm / sửa / xóa. Mọi thay đổi hiện ngay ngoài website.</p>
+<%- include('layout-bottom') %>

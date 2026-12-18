@@ -1,0 +1,16 @@
+<%- include('layout-top') %><h1>Thiết lập thông tin & Mạng xã hội</h1>
+<form class="form" method="post" action="/admin/settings" enctype="multipart/form-data">
+<label>Tên quán<input name="name" value="<%=c.site.name%>"></label>
+<label>Địa chỉ<input name="address" value="<%=c.site.address%>"></label>
+<label>Hotline<input name="hotline" value="<%=c.site.hotline%>"></label>
+<label>Email<input name="email" value="<%=c.site.email%>"></label>
+<label>Giờ mở cửa<input name="hours" value="<%=c.site.hours%>"></label>
+<label>Logo<input type="file" name="logo" accept="image/*"><img class="preview small" src="<%=c.site.logo%>"></label>
+<label>Link Fanpage Facebook (iframe footer)<input name="fanpage" value="<%=c.site.fanpage%>"></label>
+<h2>Icon mạng xã hội</h2>
+<% [['facebook','Facebook'],['youtube','YouTube'],['instagram','Instagram'],['tiktok','TikTok'],['zalo','Zalo']].forEach(function([f,l]){ %>
+<label>Link <%=l%><input name="<%=f%>" value="<%=c.socials[f]%>"></label>
+<% if(f!=='zalo'){%><label>Icon <%=l%> (để trống dùng chữ mặc định)<input type="file" name="<%=f%>Icon" accept="image/*"><% if(c.socials[f+'Icon']){%><img class="preview small" src="<%=c.socials[f+'Icon']%>"><%}%></label><%}%>
+<% }) %>
+<button class="btn">Lưu</button></form>
+<%- include('layout-bottom') %>

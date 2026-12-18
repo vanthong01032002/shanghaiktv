@@ -1,0 +1,13 @@
+<%- include('layout-top') %>
+<h1><%=item.id?'Sửa':'Thêm'%> <%=mod.label%></h1>
+<form class="form" method="post" action="/admin/<%=key%>/save" enctype="multipart/form-data">
+<input type="hidden" name="id" value="<%=item.id||''%>">
+<% mod.fields.forEach(function([f,label,type]){ %>
+<label><%=label%>
+<% if(type==='file'){ %><input type="file" name="<%=f%>"><% if(item[f]){%><small>Hiện tại: <%=item[f]%></small><% if(/\.(jpg|png|webp|gif)$/i.test(item[f])){%><img class="preview" src="<%=item[f]%>"><%}%><%}%>
+<% }else if(type==='textarea'){ %><textarea name="<%=f%>" rows="5"><%=item[f]||''%></textarea>
+<% }else{ %><input name="<%=f%>" value="<%=item[f]||''%>"><% } %>
+</label><% }) %>
+<button class="btn">Lưu</button> <a class="btn ghost" href="/admin/<%=key%>">Quay lại</a>
+</form>
+<%- include('layout-bottom') %>

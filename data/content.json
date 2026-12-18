@@ -1,0 +1,274 @@
+{
+  "site": {
+    "name": "SHANGHAI KARAOKE",
+    "address": "111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM",
+    "hotline": "0706 847 286",
+    "hotlineRaw": "0706847286",
+    "email": "Shanghai@gmail.com",
+    "hours": "10:00 – 04:00 hằng ngày",
+    "logo": "/images/logo.jpg?v=2",
+    "fanpage": "https://www.facebook.com/profile.php?id=61591788777612"
+  },
+  "slideshow": {
+    "video": "",
+    "poster": "/images/hero-bg.jpg?v=3",
+    "title": "SHANGHAI",
+    "subtitle": "Shanghai mở ra không gian giải trí riêng tư, sang trọng và đầy cuốn hút – nơi âm nhạc thăng hoa, ánh sáng mê hoặc và cảm xúc hòa nhịp, mang đến những khoảnh khắc đáng nhớ trong từng cuộc vui."
+  },
+  "qrs": [
+    {
+      "id": 1,
+      "label": "Shanghai Map",
+      "image": "/images/qr-1.jpg",
+      "link": ""
+    },
+    {
+      "id": 2,
+      "label": "We chat Shanghai",
+      "image": "/images/qr-2.jpg",
+      "link": ""
+    },
+    {
+      "id": 3,
+      "label": "Zalo Shanghai",
+      "image": "/images/qr-3.jpg",
+      "link": "https://zalo.me/0706847286"
+    },
+    {
+      "id": 4,
+      "label": "Shanghai@gmail...",
+      "image": "/images/qr-4.jpg",
+      "link": "mailto:Shanghai@gmail.com"
+    },
+    {
+      "id": 5,
+      "label": "0706847286",
+      "image": "/images/qr-5.jpg",
+      "link": "tel:0706847286"
+    }
+  ],
+  "about": {
+    "kicker": "VỀ CHÚNG TÔI",
+    "title": "SHANGHAI",
+    "desc": "Karaoke Shanghai là điểm hẹn giải trí đầy cuốn hút, nơi hội tụ vẻ đẹp sang trọng, không gian hiện đại và những trải nghiệm âm nhạc đầy cảm xúc.",
+    "content": "Lấy cảm hứng từ sự hoa lệ và nhịp sống sôi động của Thượng Hải, Shanghai mang đến một phong cách KTV khác biệt, thời thượng và đầy ấn tượng.",
+    "image": "/images/about-main.jpg",
+    "promoTitle": "ƯU ĐÃI HẤP DẪN",
+    "promo": "Đi nhóm 4 người book bàn trước tặng rượu"
+  },
+  "criteria": [
+    {
+      "id": 1,
+      "title": "DỊCH VỤ ĐẲNG CẤP",
+      "desc": "",
+      "icon": "",
+      "color": "blue"
+    },
+    {
+      "id": 2,
+      "title": "NHIỀU ƯU ĐÃI",
+      "desc": "",
+      "icon": "",
+      "color": "gold"
+    },
+    {
+      "id": 3,
+      "title": "KTV TUYỂN CHỌN",
+      "desc": "",
+      "icon": "",
+      "color": "blue"
+    },
+    {
+      "id": 4,
+      "title": "KHÔNG GIAN SANG",
+      "desc": "",
+      "icon": "",
+      "color": "gold"
+    }
+  ],
+  "branches": [
+    {
+      "id": 1,
+      "slug": "chi-nhanh-1",
+      "name": "CN SHANGHAI 1",
+      "address": "111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM",
+      "hotline": "0706 847 286",
+      "image": "/images/branch-1.jpg",
+      "desc": "Không gian karaoke sang trọng, âm thanh ánh sáng đẳng cấp tại 111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM."
+    },
+    {
+      "id": 2,
+      "slug": "chi-nhanh-2",
+      "name": "CN SHANGHAI 2",
+      "address": "111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM",
+      "hotline": "0706 847 286",
+      "image": "/images/branch-2.jpg",
+      "desc": "Không gian karaoke sang trọng, âm thanh ánh sáng đẳng cấp tại 111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM."
+    },
+    {
+      "id": 3,
+      "slug": "chi-nhanh-3",
+      "name": "CN SHANGHAI 2",
+      "address": "111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM",
+      "hotline": "0706 847 286",
+      "image": "/images/branch-3.jpg",
+      "desc": "Không gian karaoke sang trọng, âm thanh ánh sáng đẳng cấp tại 111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM."
+    },
+    {
+      "id": 4,
+      "slug": "chi-nhanh-4",
+      "name": "CN SHANGHAI 2",
+      "address": "111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM",
+      "hotline": "0706 847 286",
+      "image": "/images/branch-4.jpg",
+      "desc": "Không gian karaoke sang trọng, âm thanh ánh sáng đẳng cấp tại 111 Đ. số 9A, Khu dân cư Trung Sơn, Bình Chánh, TP.HCM."
+    }
+  ],
+  "rooms": [
+    {
+      "id": 1,
+      "slug": "phong-ct01",
+      "name": "PHÒNG CT01",
+      "image": "/images/room-main.jpg",
+      "thumb": "/images/room-thumb-1.jpg",
+      "capacity": "10 – 15 khách",
+      "price": "Liên hệ",
+      "desc": "Không gian của Phòng CT01 được chăm chút theo phong cách Hoa đặc trưng của hệ thống: tông màu ấm, họa tiết phương Đông và ánh sáng được bố trí như một sân khấu thu nhỏ. Tường và trần LED đổi màu theo nhịp nhạc, màn hình lớn giúp lời bài hát hiển thị rõ ràng, khu vực bàn DJ tạo điểm nhấn cho cả căn phòng. Mỗi bài hát vang lên, ánh sáng lại chuyển động theo giai điệu, khiến người hát có cảm giác đang biểu diễn thật..."
+    },
+    {
+      "id": 2,
+      "slug": "phong-ct02",
+      "name": "PHÒNG CT02",
+      "image": "/images/room-thumb-2.jpg",
+      "thumb": "/images/room-thumb-2.jpg",
+      "capacity": "8 – 12 khách",
+      "price": "Liên hệ",
+      "desc": "Phòng CT02 mang tông tím neon huyền ảo, hệ thống đèn trần đổi màu theo nhạc, sofa da êm ái và màn hình LED sắc nét — không gian lý tưởng cho nhóm bạn trẻ yêu thích sự sôi động."
+    },
+    {
+      "id": 3,
+      "slug": "phong-ct03",
+      "name": "PHÒNG CT03",
+      "image": "/images/room-thumb-3.jpg",
+      "thumb": "/images/room-thumb-3.jpg",
+      "capacity": "15 – 20 khách",
+      "price": "Liên hệ",
+      "desc": "Phòng CT03 sang trọng với họa tiết vàng đen, bàn DJ riêng và không gian rộng rãi cho tiệc sinh nhật, họp mặt công ty hay những buổi liên hoan đông người."
+    },
+    {
+      "id": 4,
+      "slug": "phong-ct04",
+      "name": "PHÒNG CT04",
+      "image": "/images/room-thumb-4.jpg",
+      "thumb": "/images/room-thumb-4.jpg",
+      "capacity": "20 – 30 khách",
+      "price": "Liên hệ",
+      "desc": "Phòng CT04 là phòng lớn nhất hệ thống với tông đỏ quyền lực, sàn LED phát sáng và sân khấu mini — nơi những bữa tiệc hoành tráng nhất tại Shanghai diễn ra."
+    }
+  ],
+  "album": [
+    {
+      "id": 1,
+      "image": "/images/album-1.jpg",
+      "title": "Album Shanghai 1"
+    },
+    {
+      "id": 2,
+      "image": "/images/album-2.jpg",
+      "title": "Album Shanghai 2"
+    },
+    {
+      "id": 3,
+      "image": "/images/album-3.jpg",
+      "title": "Album Shanghai 3"
+    },
+    {
+      "id": 4,
+      "image": "/images/album-4.jpg",
+      "title": "Album Shanghai 4"
+    },
+    {
+      "id": 5,
+      "image": "/images/album-5.jpg",
+      "title": "Album Shanghai 5"
+    },
+    {
+      "id": 6,
+      "image": "/images/album-6.jpg",
+      "title": "Album Shanghai 6"
+    },
+    {
+      "id": 7,
+      "image": "/images/album-7.jpg",
+      "title": "Album Shanghai 7"
+    },
+    {
+      "id": 8,
+      "image": "/images/album-8.jpg",
+      "title": "Album Shanghai 8"
+    }
+  ],
+  "videos": [
+    {
+      "id": 1,
+      "title": "Video TikTok 1",
+      "file": "/videos/tiktok-1.mp4",
+      "poster": "/images/tiktok-1.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Video TikTok 2",
+      "file": "/videos/tiktok-2.mp4",
+      "poster": "/images/tiktok-2.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Video TikTok 3",
+      "file": "/videos/tiktok-3.mp4",
+      "poster": "/images/tiktok-3.jpg"
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "slug": "top-10-quan-karaoke-hot-nhat-sai-gon",
+      "day": "14",
+      "month": "Tháng 12, 2026",
+      "title": "TOP 10 QUÁN KARAOKE HOT NHẤT Ở SÀI GÒN VỚI DỊCH VỤ ĐA DẠNG",
+      "excerpt": "Là một đoạn văn bản giả, được dùng vào việc trình bày và dàn trang phục vụ cho in ấn. Lorem ipsum ...",
+      "image": "/images/news-main.jpg",
+      "content": "Là một đoạn văn bản giả, được dùng vào việc trình bày và dàn trang phục vụ cho in ấn. Lorem ipsum ..."
+    },
+    {
+      "id": 2,
+      "slug": "khong-gian-ktv-chuan-thuong-hai",
+      "day": "02",
+      "month": "Tháng 12, 2026",
+      "title": "TOP 10 QUÁN KARAOKE HOT NHẤT Ở SÀI GÒN VỚI DỊCH VỤ ĐA DẠNG",
+      "excerpt": "Là một đoạn văn bản giả, được dùng vào việc trình bày và dàn trang phục vụ cho in ấn. Lorem ipsum ...",
+      "image": "/images/about-main.jpg",
+      "content": "Là một đoạn văn bản giả, được dùng vào việc trình bày và dàn trang phục vụ cho in ấn. Lorem ipsum ..."
+    },
+    {
+      "id": 3,
+      "slug": "uu-dai-dat-phong-thang-12",
+      "day": "25",
+      "month": "Tháng 12, 2026",
+      "title": "TOP 10 QUÁN KARAOKE HOT NHẤT Ở SÀI GÒN VỚI DỊCH VỤ ĐA DẠNG",
+      "excerpt": "Là một đoạn văn bản giả, được dùng vào việc trình bày và dàn trang phục vụ cho in ấn. Lorem ipsum ...",
+      "image": "/images/branch-1.jpg",
+      "content": "Là một đoạn văn bản giả, được dùng vào việc trình bày và dàn trang phục vụ cho in ấn. Lorem ipsum ..."
+    }
+  ],
+  "socials": {
+    "facebook": "#",
+    "youtube": "#",
+    "instagram": "#",
+    "tiktok": "#",
+    "zalo": "https://zalo.me/0706847286",
+    "facebookIcon": "",
+    "youtubeIcon": "",
+    "instagramIcon": "",
+    "tiktokIcon": ""
+  }
+}
