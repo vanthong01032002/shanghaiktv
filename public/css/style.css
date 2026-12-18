@@ -599,3 +599,9 @@ html{margin-top:0!important}
  .hero-sub{margin:0 auto 18px!important;line-height:1.55}
  .hero-qr-title{margin-bottom:14px!important}
 }
+
+/* Tin tức desktop giữ nguyên dọc, chỉ responsive mới lướt ngang */
+@media(min-width:901px){
+ .news-list{display:block!important;overflow:visible!important}
+ .news-item{flex:none!important}
+}
