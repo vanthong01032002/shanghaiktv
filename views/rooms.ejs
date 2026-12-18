@@ -1,20 +1,20 @@
 <%- include('partials/header') %>
 <%- include('partials/banner', { bannerTitle: 'HẠNG PHÒNG' }) %>
 <section class="section rooms-sec rooms-page">
-  <div class="ghost-title">SHANGHAI</div>
-  <h2 class="title-gold-serif center">DANH MỤC PHÒNG</h2>
-  <div class="container room-panel">
-    <% rooms.forEach(function(r, i){ %>
-    <div class="room-feature reveal <%= i % 2 ? 'reverse' : '' %>">
-      <img src="<%= r.image %>" alt="<%= r.name %>">
-      <div class="room-feature-text">
-        <h3 class="room-name-neon"><%= r.name %></h3>
-        <p class="room-meta">Sức chứa: <%= r.capacity %> · Giá: <%= r.price %></p>
-        <p><%= r.desc %></p>
-        <a class="btn-outline" href="/hang-phong/<%= r.slug %>">KHÁM PHÁ THÊM <span>⟶</span></a>
-      </div>
+  <div class="container">
+    <div class="room-list">
+      <% rooms.forEach(function(r){ %>
+      <article class="room-card">
+        <a href="/hang-phong/<%= r.slug %>"><img src="<%= r.image %>" alt="<%= r.name %>"></a>
+        <div class="room-card-body">
+          <h3 class="room-name-neon"><a href="/hang-phong/<%= r.slug %>"><%= r.name %></a></h3>
+          <p class="room-meta">Sức chứa: <%= r.capacity %> · Giá: <%= r.price %></p>
+          <p><%= r.desc %></p>
+          <a class="btn-outline" href="/hang-phong/<%= r.slug %>">KHÁM PHÁ THÊM <span>⟶</span></a>
+        </div>
+      </article>
+      <% }) %>
     </div>
-    <% }) %>
   </div>
 </section>
 <%- include('partials/footer') %>
