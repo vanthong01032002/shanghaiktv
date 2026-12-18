@@ -1,26 +1,37 @@
 <%- include('partials/header') %>
 <%- include('partials/banner', { bannerTitle: 'LIÊN HỆ' }) %>
-<section class="section booking">
-  <div class="booking-frame container">
-    <span class="booking-vertical">BOOKING</span>
-    <h2 class="title-gold-serif center">LIÊN HỆ ĐẶT PHÒNG</h2>
-    <p class="section-desc center"><%= site.address %> · Hotline <a href="tel:<%= site.hotlineRaw %>"><%= site.hotline %></a> · <%= site.hours %></p>
-    <form class="booking-form" method="post" action="/dat-phong">
-      <div class="form-row two">
-        <input name="name" placeholder="Họ và tên" required>
-        <input name="phone" placeholder="Điện thoại" required>
+<section class="section contact-page">
+  <div class="container contact-grid">
+    <div class="contact-left">
+      <div class="contact-info-card">
+        <h2>SHANGHAI KARAOKE 上海</h2>
+        <p class="contact-slogan">放松聚会 · 欢唱娱乐 · 按摩服务</p>
+        <div class="contact-info-box">
+          <p><strong>Địa điểm:</strong> <%= site.address %></p>
+          <p><strong>Khu vực:</strong> 中山區 · 平興社 · 平政縣</p>
+          <p><strong>Hotline:</strong> <a href="tel:<%= site.hotlineRaw %>"><%= site.hotline %></a></p>
+          <p><strong>Giờ mở cửa:</strong> <%= site.hours %></p>
+          <% if(content.socials.telegram){%><p><strong>Telegram:</strong> <%= content.socials.telegram %></p><%}%>
+        </div>
+        <p class="contact-note">Liên hệ hotline để đặt phòng và tìm hiểu thêm về dịch vụ.</p>
       </div>
-      <div class="form-row three">
-        <input name="guests" placeholder="Số người" type="number" min="1">
-        <input name="datetime" type="datetime-local">
-        <select name="room"><option value="">Loại phòng</option><% rooms.forEach(function(r){ %><option><%= r.name %></option><% }) %></select>
-      </div>
-      <textarea name="note" rows="4" placeholder="Nội dung liên hệ..."></textarea>
-      <div class="form-actions">
-        <button class="btn-gold" type="submit">GỬI LIÊN HỆ</button>
-        <a class="btn-dark" href="tel:<%= site.hotlineRaw %>">GỌI HOTLINE</a>
-      </div>
-    </form>
+      <form class="contact-form-card" method="post" action="/dat-phong">
+        <div class="form-row two">
+          <input name="name" placeholder="Họ và tên" required>
+          <input name="phone" placeholder="Số điện thoại" required>
+        </div>
+        <input name="email" type="email" placeholder="Email">
+        <input name="title" placeholder="Tiêu đề">
+        <textarea name="note" rows="5" placeholder="Nội dung"></textarea>
+        <div class="contact-form-actions">
+          <button class="btn-send" type="submit">Gửi</button>
+          <button class="btn-reset" type="reset">Nhập lại</button>
+        </div>
+      </form>
+    </div>
+    <div class="contact-map">
+      <iframe src="<%= site.mapEmbed %>" loading="lazy" allowfullscreen title="Bản đồ Shanghai Karaoke"></iframe>
+    </div>
   </div>
 </section>
 <%- include('partials/footer') %>
