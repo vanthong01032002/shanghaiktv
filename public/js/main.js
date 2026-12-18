@@ -52,3 +52,37 @@ document.querySelectorAll('.tiktok-card').forEach((card) => {
   if (!video) return;
   video.play().catch(() => {});
 });
+
+// Google Dịch: Việt / Trung / Hàn / Nhật / Anh
+window.googleTranslateElementInit = function () {
+  new google.translate.TranslateElement({ pageLanguage: 'vi', includedLanguages: 'vi,zh-CN,ko,ja,en', autoDisplay: false }, 'google_translate_element');
+};
+(function () {
+  const btn = document.getElementById('langBtn');
+  const menu = document.getElementById('langMenu');
+  if (!btn || !menu) return;
+  const script = document.createElement('script');
+  script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+  document.body.appendChild(script);
+  btn.addEventListener('click', (e) => { e.stopPropagation(); menu.classList.toggle('open'); });
+  document.addEventListener('click', () => menu.classList.remove('open'));
+  menu.querySelectorAll('button[data-lang]').forEach((item) => {
+    item.addEventListener('click', () => {
+      const lang = item.dataset.lang;
+      menu.classList.remove('open');
+      if (lang === 'vi') {
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+        location.reload();
+        return;
+      }
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = lang;
+        combo.dispatchEvent(new Event('change'));
+      } else {
+        document.cookie = 'googtrans=/vi/' + lang + '; path=/';
+        location.reload();
+      }
+    });
+  });
+})();
