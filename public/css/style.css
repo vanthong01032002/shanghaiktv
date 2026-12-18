@@ -626,3 +626,5 @@ html{margin-top:0!important}
 .newsletter-form input{flex:1;padding:12px 14px;border-radius:9px;border:1px solid rgba(47,185,255,.5);background:rgba(0,10,30,.65);color:#fff}
 .newsletter-form button{padding:12px 20px;border:0;border-radius:9px;background:linear-gradient(180deg,#ffd968,#f5b93c);font-weight:800;cursor:pointer}
 @media(max-width:900px){.newsletter-form{margin:0 auto}}
+.float-btn{display:grid!important;place-items:center}
+.float-btn svg{display:block}
