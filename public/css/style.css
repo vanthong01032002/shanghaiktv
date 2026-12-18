@@ -493,3 +493,15 @@ html{margin-top:0!important}
 .news-card__more{color:#7fd0ff;font-weight:700;text-decoration:none}
 @media(max-width:900px){.news-cards{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.news-cards{grid-template-columns:1fr}}
+
+.qr-slider{display:flex;align-items:center;gap:10px;justify-content:center}
+.qr-arrow{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(47,185,255,.7);background:rgba(0,20,50,.65);color:#7fd0ff;font-size:28px;line-height:1;cursor:pointer}
+.qr-arrow:hover{background:rgba(0,87,255,.55);color:#fff}
+@media(max-width:900px){
+ .main-nav{position:relative;min-height:76px}
+ .main-nav .logo{position:absolute;left:50%;top:4px;transform:translateX(-50%);margin:0}
+ .lang-wrap{position:fixed;top:16px;right:14px;z-index:130;list-style:none}
+ .qr-row{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:calc(100vw - 130px)}
+ .qr-row::-webkit-scrollbar{display:none}
+ .qr-card{flex:0 0 72%;scroll-snap-align:center}
+}

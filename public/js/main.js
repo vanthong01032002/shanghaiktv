@@ -103,3 +103,12 @@ window.googleTranslateElementInit = function () {
   new MutationObserver(hideBar).observe(document.body, { childList: true });
   setInterval(hideBar, 800);
 })();
+
+(function(){var r=document.getElementById('qrRow');if(!r)return;
+function step(d){var c=r.querySelector('.qr-card');var w=c?c.offsetWidth+14:220;
+ if(d>0&&r.scrollLeft+r.clientWidth>=r.scrollWidth-10){r.scrollTo({left:0,behavior:'smooth'});}
+ else if(d<0&&r.scrollLeft<=10){r.scrollTo({left:r.scrollWidth,behavior:'smooth'});}
+ else r.scrollBy({left:d*w,behavior:'smooth'});}
+var p=document.getElementById('qrPrev'),n=document.getElementById('qrNext');
+if(p)p.addEventListener('click',function(){step(-1)});
+if(n)n.addEventListener('click',function(){step(1)});})();

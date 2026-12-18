@@ -7,11 +7,11 @@
     <h1 class="hero-title"><%=content.slideshow.title%></h1>
     <p class="hero-sub"><%=content.slideshow.subtitle%></p>
     <div class="hero-qr-title">KHÁM PHÁ NGAY TẠI</div>
-    <div class="qr-row">
+    <div class="qr-slider"><button class="qr-arrow" id="qrPrev" type="button" aria-label="QR trước">‹</button><div class="qr-row" id="qrRow">
       <% content.qrs.forEach(function(q){ %>
       <a class="qr-card" href="<%= q.link || '#' %>"><img src="<%= q.image %>" alt="QR <%= q.label %>"><span><%= q.label %></span></a>
       <% }) %>
-    </div>
+    </div><button class="qr-arrow" id="qrNext" type="button" aria-label="QR tiếp">›</button></div>
   </div>
 </section>
 
