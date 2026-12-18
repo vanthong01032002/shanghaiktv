@@ -136,7 +136,7 @@
 <!-- ALBUM -->
 <section class="section album-sec">
   <div class="album-collage">
-    <% album.slice(0,5).forEach(function(a,i){ %><img class="al al<%=i+1%>" src="<%=a.image||a%>" alt="<%=a.title||'Album Shanghai'%>"><% }) %>
+    <% album.filter(function(a,i){return i!==4}).slice(0,5).forEach(function(a,i){ %><img class="al al<%=i+1%>" src="<%=a.image||a%>" alt="<%=a.title||'Album Shanghai'%>"><% }) %>
     <div class="album-badge" aria-hidden="true">
       <svg viewBox="0 0 200 200">
         <defs><path id="badgeCircle" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
