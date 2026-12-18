@@ -15,3 +15,21 @@ const io = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 // Dự phòng: nếu IntersectionObserver không chạy, vẫn hiện nội dung sau 2,5 giây
 setTimeout(() => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible')), 2500);
+
+// Chi nhánh tự lướt qua phải mỗi 3 giây, hết vòng quay lại đầu
+const branchGrid = document.querySelector('.branch-grid');
+if (branchGrid) {
+  let branchTimer = setInterval(slideBranch, 3000);
+  function slideBranch() {
+    const card = branchGrid.querySelector(':scope > *');
+    if (!card) return;
+    const step = card.offsetWidth + 22;
+    if (branchGrid.scrollLeft + branchGrid.clientWidth >= branchGrid.scrollWidth - 8) {
+      branchGrid.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+      branchGrid.scrollBy({ left: step, behavior: 'smooth' });
+    }
+  }
+  ['pointerdown','touchstart','mouseenter'].forEach(ev => branchGrid.addEventListener(ev, () => clearInterval(branchTimer), { passive: true }));
+  branchGrid.addEventListener('mouseleave', () => { clearInterval(branchTimer); branchTimer = setInterval(slideBranch, 3000); });
+}

@@ -171,7 +171,9 @@ a{color:inherit;text-decoration:none}
 .section-head{display:flex;align-items:flex-end;gap:40px;margin-bottom:44px}
 .section-head .section-desc{flex:1;padding-bottom:8px}
 .section-head .slider-arrows{margin:0}
-.branch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.branch-grid{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.branch-grid::-webkit-scrollbar{display:none}
+.branch-grid>*{flex:0 0 calc(25% - 17px);scroll-snap-align:start}
 .branch-card{position:relative;border-radius:18px;overflow:hidden;border:1.5px solid rgba(245,197,66,.65);box-shadow:0 0 22px rgba(0,87,255,.35);transition:transform .35s}
 .branch-card:hover{transform:translateY(-6px)}
 .branch-card img{height:430px;width:100%;object-fit:cover}
@@ -353,7 +355,7 @@ html.js .reveal.visible{opacity:1;transform:none}
 @media(max-width:1199px){
   .about-grid{grid-template-columns:1fr 1fr}
   .about-side{grid-column:1/-1}
-  .branch-grid{grid-template-columns:repeat(2,1fr)}
+  .branch-grid>*{flex-basis:calc(50% - 11px)}
   .album-collage{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 20px}
   .album-collage .al{position:static;width:100%!important;height:240px!important}
   .album-title{position:static;grid-column:1/-1;text-align:center;order:-1;margin-bottom:10px}
@@ -419,7 +421,8 @@ html.js .reveal.visible{opacity:1;transform:none}
   .about-main-img{height:300px}
   .about-dj-wrap img{height:260px}
   .vertical-brand{font-size:26px}
-  .branch-grid,.room-thumbs,.album-grid{grid-template-columns:1fr}
+  .branch-grid>*{flex-basis:86%}
+  .room-thumbs,.album-grid{grid-template-columns:1fr}
   .qr-card{width:calc(50% - 10px)}
   .room-panel{padding:40px 22px}
   .album-collage{grid-template-columns:repeat(2,1fr)}
