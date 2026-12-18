@@ -1,14 +1,18 @@
 <%- include('partials/header') %>
 <%- include('partials/banner', { bannerTitle: 'TIN TỨC & SỰ KIỆN' }) %>
 <section class="section news-sec">
-  <div class="container news-grid">
-    <a class="news-main" href="/tin-tuc/<%= news[0].slug %>"><img src="/images/news-main.jpg" alt="Tin tức Shanghai"></a>
-    <div class="news-list">
-      <% news.forEach(function(n, i){ %>
-      <a class="news-item" href="/tin-tuc/<%= n.slug %>">
-        <div class="news-date <%= ['gold','white','blue'][i] %>"><strong><%= n.day %></strong><span><%= n.month %></span></div>
-        <div><h3><%= n.title %></h3><p><%= n.excerpt %></p></div>
-      </a>
+  <div class="container">
+    <div class="news-cards">
+      <% news.forEach(function(n){ %>
+      <article class="news-card">
+        <a class="news-card__img" href="/tin-tuc/<%= n.slug %>"><img src="<%= n.image || '/images/news-main.jpg' %>" alt="<%= n.title %>"></a>
+        <div class="news-card__body">
+          <div class="news-card__date"><%= n.day %> · <%= n.month %></div>
+          <h3><a href="/tin-tuc/<%= n.slug %>"><%= n.title %></a></h3>
+          <p><%= n.excerpt %></p>
+          <a class="news-card__more" href="/tin-tuc/<%= n.slug %>">Đọc tiếp →</a>
+        </div>
+      </article>
       <% }) %>
     </div>
   </div>
