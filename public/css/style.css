@@ -523,3 +523,9 @@ html{margin-top:0!important}
  .booking{padding-left:14px;padding-right:14px}
  .booking-frame{width:100%;max-width:100%;margin:0 auto;padding:34px 18px;box-sizing:border-box}
 }
+
+@media(max-width:1200px){
+ .album-badge{display:block!important;width:130px;height:130px;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8}
+}
+.album-badge svg{animation:badgeSpin 14s linear infinite}
+@keyframes badgeSpin{to{transform:rotate(360deg)}}
