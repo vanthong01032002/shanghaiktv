@@ -1,0 +1,22 @@
+<%- include('_head',{title:'Popup quảng cáo'})%>
+<section class="admin-panel">
+  <div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý / Popup quảng cáo</h1><hr class="admin-panel__rule"></div>
+  <% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%}%>
+  <form class="admin-form" method="post" action="/admin/popup" enctype="multipart/form-data">
+    <div class="admin-grid-2">
+      <div class="admin-card"><h3 class="admin-card__title">Hình ảnh popup</h3>
+        <p class="admin-card__note">Popup hiện chính giữa màn hình khi khách vào trang chủ, có nút đóng X.</p>
+        <% if(c.popup.image){%><img class="admin-preview-media" src="<%=c.popup.image%>" alt="Popup"><%}%>
+        <div class="admin-form__row"><label class="admin-form__label">Chọn hình popup</label><input class="admin-form__input" type="file" name="image" accept="image/*"></div>
+        <label class="admin-check"><input type="checkbox" name="clearImage" value="1"> Bỏ hình popup</label>
+      </div>
+      <div class="admin-card"><h3 class="admin-card__title">Kích thước &amp; hiển thị</h3>
+        <div class="admin-form__row"><label class="admin-form__label">Chiều rộng popup (px)</label><input class="admin-form__input" type="number" name="width" min="260" max="900" value="<%=c.popup.width||520%>"></div>
+        <div class="admin-form__row"><label class="admin-form__label">Link khi bấm vào hình</label><input class="admin-form__input" name="link" value="<%=c.popup.link||''%>" placeholder="https://..."></div>
+        <label class="admin-check"><input type="checkbox" name="enabled" value="1" <%=c.popup.enabled?'checked':''%>> Bật popup</label>
+      </div>
+    </div>
+    <div class="admin-form__actions"><button class="admin-btn admin-btn--green" type="submit">Lưu</button></div>
+  </form>
+</section>
+<%- include('_foot') %>

@@ -304,5 +304,11 @@
     "telegram": "",
     "wechat": ""
   },
-  "subscribers": []
+  "subscribers": [],
+  "popup": {
+    "image": "",
+    "width": 520,
+    "link": "",
+    "enabled": ""
+  }
 }

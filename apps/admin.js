@@ -51,6 +51,8 @@ router.post('/slideshow',upload.fields([{name:'video'},{name:'poster'}]),(req,re
  c.slideshow.title=req.body.title;c.slideshow.subtitle=req.body.subtitle;content.save();res.redirect('/admin/slideshow?msg=Đã lưu')});
 router.get('/about',(req,res)=>res.render('admin/about',{c:content.load(),msg:req.query.msg}));
 router.post('/about',upload.single('image'),(req,res)=>{const c=content.load();Object.assign(c.about,req.body);if(req.file)c.about.image=fileUrl(req.file);content.save();res.redirect('/admin/about?msg=Đã lưu')});
+router.get('/popup',(req,res)=>res.render('admin/popup',{c:content.load(),msg:req.query.msg}));
+router.post('/popup',upload.single('image'),(req,res)=>{const c=content.load();c.popup=c.popup||{};if(req.file)c.popup.image=fileUrl(req.file);if(req.body.clearImage)c.popup.image='';c.popup.width=Math.min(900,Math.max(260,Number(req.body.width)||520));c.popup.link=req.body.link||'';c.popup.enabled=req.body.enabled?'1':'';content.save();res.redirect('/admin/popup?msg=Đã lưu')});
 router.get('/logo',(req,res)=>res.render('admin/logo',{c:content.load(),msg:req.query.msg}));
 router.post('/logo',upload.any(),(req,res)=>{const c=content.load();for(const f of['logo','favicon']){const file=(req.files||[]).find(x=>x.fieldname===f);if(file)c.site[f]=fileUrl(file)}content.save();res.redirect('/admin/logo?msg=Đã lưu')});
 router.get('/settings',(req,res)=>res.render('admin/settings',{c:content.load(),msg:req.query.msg}));

@@ -145,3 +145,8 @@ setInterval(function(){if(paused)return;var c=r.querySelector('.qr-card');var w=
 (function(){var b=document.getElementById('contactFab'),p=document.getElementById('contactPopup'),x=document.getElementById('contactClose');
 if(!b||!p)return;b.addEventListener('click',function(){p.classList.toggle('open')});
 if(x)x.addEventListener('click',function(){p.classList.remove('open')});})();
+
+(function(){var p=document.getElementById('promoPopup'),x=document.getElementById('promoClose');
+if(!p)return;function close(){p.remove()}
+if(x)x.addEventListener('click',close);
+p.addEventListener('click',function(e){if(e.target===p)close()});})();
