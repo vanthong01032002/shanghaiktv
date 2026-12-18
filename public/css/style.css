@@ -614,3 +614,10 @@ html{margin-top:0!important}
 
 .footer-grid{grid-template-columns:1.15fr .85fr!important;max-width:1080px}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr!important;gap:24px}.fanpage-box{grid-column:auto}}
+
+@media(max-width:900px){
+ .footer-grid{text-align:center}
+ .footer-col{text-align:center}
+ .socials{justify-content:center}
+ .fanpage-card{margin:0 auto}
+}
