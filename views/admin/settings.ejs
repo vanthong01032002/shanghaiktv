@@ -18,7 +18,7 @@
         <div class="admin-form__row"><label class="admin-form__label">Logo</label><input class="admin-form__input" type="file" name="logo" accept="image/*"></div>
         <% [['facebook','Facebook'],['youtube','YouTube'],['instagram','Instagram'],['tiktok','TikTok'],['zalo','Zalo'],['telegram','Telegram'],['wechat','WeChat']].forEach(function([f,l]){ %>
         <div class="admin-form__row"><label class="admin-form__label">Link <%=l%></label><input class="admin-form__input" name="<%=f%>" value="<%=c.socials[f]%>"></div>
-        <% if(f!=='zalo'){%><div class="admin-form__row"><label class="admin-form__label">Icon <%=l%> (để trống dùng mặc định)</label><input class="admin-form__input" type="file" name="<%=f%>Icon" accept="image/*"></div><%}%>
+        <% if(true){%><div class="admin-form__row"><label class="admin-form__label">Icon <%=l%> (để trống dùng mặc định)</label><input class="admin-form__input" type="file" name="<%=f%>Icon" accept="image/*"></div><%}%>
         <% }) %>
       </div>
     </div>

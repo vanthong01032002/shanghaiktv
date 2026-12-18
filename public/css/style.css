@@ -669,3 +669,7 @@ html{margin-top:0!important}
  .about-hotline{font-size:20px}
  .branches .branch-controls,.branch-arrows{display:none!important}
 }
+
+.float-contact{gap:14px}
+.float-btn.img{width:58px;height:58px;padding:0;background:transparent;border:2px solid rgba(255,60,60,.75);box-shadow:0 0 16px rgba(255,40,40,.55),0 6px 18px rgba(0,0,0,.5)}
+.float-btn.img img{border-radius:50%}
