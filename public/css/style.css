@@ -611,3 +611,6 @@ html{margin-top:0!important}
  .tiktok-row>*{flex:none!important}
  .qr-row{overflow:visible}
 }
+
+.footer-grid{grid-template-columns:1.15fr .85fr!important;max-width:1080px}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr!important;gap:24px}.fanpage-box{grid-column:auto}}
