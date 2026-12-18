@@ -579,3 +579,9 @@ html{margin-top:0!important}
  .news-main img{min-height:230px}
  .news-item{flex:0 0 92%}
 }
+
+@media(max-width:900px){
+ .hamburger{position:fixed;top:14px;left:14px;z-index:130;width:52px;height:42px;display:grid;place-items:center;padding:0;margin:0}
+ .lang-wrap{top:14px;right:14px}
+ .lang-flag{width:52px;height:42px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0;margin:0}
+}
