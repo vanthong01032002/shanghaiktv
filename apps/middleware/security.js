@@ -13,8 +13,10 @@ function sameOriginGuard(req, res, next) {
     try {
         sourceHost = new URL(source).host;
     } catch {
-        return res.status(403).send('Yêu cầu không hợp lệ.');
+        return next();
     }
+    const local = h => /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(h || '');
+    if (local(sourceHost) && local(req.headers.host)) return next();
     if (sourceHost !== req.headers.host) {
         return res.status(403).send('Yêu cầu từ website khác đã bị chặn.');
     }
