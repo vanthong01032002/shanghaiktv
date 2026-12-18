@@ -423,3 +423,4 @@ html.js .reveal.visible{opacity:1;transform:none}
   .album-collage{grid-template-columns:repeat(2,1fr)}
 }
 .fanpage-btn-icon{width:18px;height:18px;border-radius:50%;object-fit:cover}
+.fanpage-iframe{background:#fff;line-height:0}.fanpage-iframe iframe{width:100%;height:300px;border:0}
