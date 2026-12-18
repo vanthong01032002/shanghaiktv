@@ -300,7 +300,9 @@
     "facebookIcon": "",
     "youtubeIcon": "",
     "instagramIcon": "",
-    "tiktokIcon": ""
+    "tiktokIcon": "",
+    "telegram": "",
+    "wechat": ""
   },
   "subscribers": []
 }

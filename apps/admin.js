@@ -57,7 +57,7 @@ router.get('/settings',(req,res)=>res.render('admin/settings',{c:content.load(),
 router.post('/settings',upload.any(),(req,res)=>{const c=content.load();
  for(const f of['name','address','hotline','email','hours','fanpage','mapEmbed'])c.site[f]=req.body[f];
  c.site.hotlineRaw=(req.body.hotline||'').replace(/\D/g,'');
- for(const f of['facebook','youtube','instagram','tiktok','zalo'])c.socials[f]=req.body[f];
+ for(const f of['facebook','youtube','instagram','tiktok','zalo','telegram','wechat'])c.socials[f]=req.body[f];
  for(const f of['logo','facebookIcon','youtubeIcon','instagramIcon','tiktokIcon']){const file=(req.files||[]).find(x=>x.fieldname===f);if(file){if(f==='logo')c.site.logo=fileUrl(file);else c.socials[f]=fileUrl(file)}}
  content.save();res.redirect('/admin/settings?msg=Đã lưu')});
 module.exports=router;

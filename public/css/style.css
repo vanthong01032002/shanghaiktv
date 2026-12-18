@@ -628,3 +628,5 @@ html{margin-top:0!important}
 @media(max-width:900px){.newsletter-form{margin:0 auto}}
 .float-btn{display:grid!important;place-items:center}
 .float-btn svg{display:block}
+.float-btn.img{background:#fff;overflow:hidden;padding:6px}
+.float-btn.img img{width:100%;height:100%;object-fit:contain}
