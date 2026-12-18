@@ -660,3 +660,5 @@ html{margin-top:0!important}
 .promo-popup__box{position:relative}
 .promo-popup__box img{width:100%;display:block;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 .promo-popup__close{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:#dc2626;color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.lang-flag-ico{display:inline-flex;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.lang-menu button{display:flex;align-items:center;gap:10px}
