@@ -170,7 +170,7 @@
   <div class="tiktok-row container">
     <% [1,2,3].forEach(function(n){ %>
     <div class="tiktok-card reveal <%= n===2 ? 'mid' : '' %>">
-      <img src="/images/tiktok-<%= n %>.jpg" alt="Video TikTok Shanghai <%= n %>">
+      <video class="tiktok-video" src="/videos/tiktok-<%= n %>.mp4" poster="/images/tiktok-<%= n %>.jpg" autoplay muted loop playsinline preload="metadata"></video><button class="tiktok-sound" type="button" aria-label="Bật tiếng">🔇</button>
           </div>
     <% }) %>
   </div>
