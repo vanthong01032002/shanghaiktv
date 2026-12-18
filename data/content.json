@@ -306,9 +306,9 @@
   },
   "subscribers": [],
   "popup": {
-    "image": "",
+    "image": "/images/album-1.jpg",
     "width": 520,
-    "link": "",
-    "enabled": ""
+    "link": "/lien-he",
+    "enabled": "1"
   }
 }
