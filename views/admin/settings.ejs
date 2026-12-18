@@ -1,19 +1,27 @@
 <%- include('_head',{title:'Thiết lập thông tin'})%>
 <section class="admin-panel">
-<div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý / Thiết lập thông tin</h1><hr class="admin-panel__rule"></div>
-<% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%} %>
-<div class="admin-form__row"><label class="admin-form__label">Tên quán<input class="admin-form__input" name="name" value="<%=c.site.name%>"></label></div>
-<div class="admin-form__row"><label class="admin-form__label">Địa chỉ<input class="admin-form__input" name="address" value="<%=c.site.address%>"></label></div>
-<div class="admin-form__row"><label class="admin-form__label">Hotline<input class="admin-form__input" name="hotline" value="<%=c.site.hotline%>"></label></div>
-<div class="admin-form__row"><label class="admin-form__label">Email<input class="admin-form__input" name="email" value="<%=c.site.email%>"></label></div>
-<div class="admin-form__row"><label class="admin-form__label">Giờ mở cửa<input class="admin-form__input" name="hours" value="<%=c.site.hours%>"></label></div>
-<div class="admin-form__row"><label class="admin-form__label">Logo<input class="admin-form__input" type="file" name="logo" accept="image/*"><img class="admin-thumb" src="<%=c.site.logo%>"></label></div>
-<div class="admin-form__row"><label class="admin-form__label">Link Fanpage Facebook (iframe footer)<input class="admin-form__input" name="fanpage" value="<%=c.site.fanpage%>"></label></div>
-<h2>Icon mạng xã hội</h2>
-<% [['facebook','Facebook'],['youtube','YouTube'],['instagram','Instagram'],['tiktok','TikTok'],['zalo','Zalo']].forEach(function([f,l]){ %>
-<div class="admin-form__row"><label class="admin-form__label">Link <%=l%><input class="admin-form__input" name="<%=f%>" value="<%=c.socials[f]%>"></label></div>
-<% if(f!=='zalo'){%><div class="admin-form__row"><label class="admin-form__label">Icon <%=l%> (để trống dùng chữ mặc định)<input class="admin-form__input" type="file" name="<%=f%>Icon" accept="image/*"><% if(c.socials[f+'Icon']){%><img class="admin-thumb" src="<%=c.socials[f+'Icon']%>"><%}%></label></div><%}%>
-<% }) %>
-<div class="admin-form__actions"><button class="admin-btn admin-btn--green" type="submit">Lưu</button></div></form>
+  <div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý / Thiết lập thông tin</h1><hr class="admin-panel__rule"></div>
+  <% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%}%>
+  <form class="admin-form" method="post" action="/admin/settings" enctype="multipart/form-data">
+    <div class="admin-grid-2">
+      <div class="admin-card"><h3 class="admin-card__title">Thông tin quán</h3>
+        <div class="admin-form__row"><label class="admin-form__label">Tên quán</label><input class="admin-form__input" name="name" value="<%=c.site.name%>"></div>
+        <div class="admin-form__row"><label class="admin-form__label">Địa chỉ</label><input class="admin-form__input" name="address" value="<%=c.site.address%>"></div>
+        <div class="admin-form__row"><label class="admin-form__label">Hotline</label><input class="admin-form__input" name="hotline" value="<%=c.site.hotline%>"></div>
+        <div class="admin-form__row"><label class="admin-form__label">Email</label><input class="admin-form__input" name="email" value="<%=c.site.email%>"></div>
+        <div class="admin-form__row"><label class="admin-form__label">Giờ mở cửa</label><input class="admin-form__input" name="hours" value="<%=c.site.hours%>"></div>
+        <div class="admin-form__row"><label class="admin-form__label">Link Fanpage Facebook (iframe footer)</label><input class="admin-form__input" name="fanpage" value="<%=c.site.fanpage%>"></div>
+      </div>
+      <div class="admin-card"><h3 class="admin-card__title">Logo & Icon mạng xã hội</h3>
+        <img class="admin-preview-media admin-preview-media--logo" src="<%=c.site.logo%>" alt="Logo">
+        <div class="admin-form__row"><label class="admin-form__label">Logo</label><input class="admin-form__input" type="file" name="logo" accept="image/*"></div>
+        <% [['facebook','Facebook'],['youtube','YouTube'],['instagram','Instagram'],['tiktok','TikTok'],['zalo','Zalo']].forEach(function([f,l]){ %>
+        <div class="admin-form__row"><label class="admin-form__label">Link <%=l%></label><input class="admin-form__input" name="<%=f%>" value="<%=c.socials[f]%>"></div>
+        <% if(f!=='zalo'){%><div class="admin-form__row"><label class="admin-form__label">Icon <%=l%> (để trống dùng mặc định)</label><input class="admin-form__input" type="file" name="<%=f%>Icon" accept="image/*"></div><%}%>
+        <% }) %>
+      </div>
+    </div>
+    <div class="admin-form__actions"><button class="admin-btn admin-btn--green" type="submit">Lưu</button></div>
+  </form>
 </section>
 <%- include('_foot') %>

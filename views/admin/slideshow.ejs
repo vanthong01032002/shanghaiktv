@@ -1,14 +1,30 @@
 <%- include('_head',{title:'Slideshow'})%>
 <section class="admin-panel">
-<div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý / Slideshow</h1><hr class="admin-panel__rule"></div>
-<% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%} %>
-<div class="admin-form__row"><label class="admin-form__label">Video MP4 chạy nền hero (tự chạy tắt tiếng như 90S House)<input class="admin-form__input" type="file" name="video" accept="video/mp4,video/*">
-<% if(c.slideshow.video){%><small>Hiện tại: <%=c.slideshow.video%></small><video class="admin-thumb admin-thumb--lg" src="<%=c.slideshow.video%>" controls muted></video>
-<label class="check"><input class="admin-form__input" type="checkbox" name="clearVideo" value="1"> Bỏ video, dùng ảnh nền</label></div><%}%></label></div>
-<div class="admin-form__row"><label class="admin-form__label">Ảnh nền / poster<input class="admin-form__input" type="file" name="poster" accept="image/*"><img class="admin-thumb admin-thumb--lg" src="<%=c.slideshow.poster%>"></label></div>
-<div class="admin-form__row"><label class="admin-form__label">Tiêu đề hero<input class="admin-form__input" name="title" value="<%=c.slideshow.title%>"></label></div>
-<div class="admin-form__row"><label class="admin-form__label">Mô tả hero<textarea class="admin-form__input admin-form__textarea" name="subtitle" rows="4"><%=c.slideshow.subtitle%></textarea></label></div>
-<div class="admin-form__actions"><button class="admin-btn admin-btn--green" type="submit">Lưu</button></div></form>
-<p class="total-note">Thẻ QR nhập ở mục <a href="/admin/qrs">Thẻ QR</a>: hình QR + mô tả + link.</p>
+  <div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý / Slideshow</h1><hr class="admin-panel__rule"></div>
+  <% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%}%>
+  <form class="admin-form" method="post" action="/admin/slideshow" enctype="multipart/form-data">
+    <div class="admin-grid-2">
+      <div class="admin-card">
+        <h3 class="admin-card__title">Video MP4 chạy nền hero</h3>
+        <p class="admin-card__note">Tự chạy tắt tiếng, lặp lại như 90S House. Tối đa 200MB.</p>
+        <% if(c.slideshow.video){%><video class="admin-preview-media" src="<%=c.slideshow.video%>" controls muted></video>
+        <p class="admin-card__note">Hiện tại: <%=c.slideshow.video%></p>
+        <label class="admin-check"><input type="checkbox" name="clearVideo" value="1"> Bỏ video, dùng ảnh nền</label><%}%>
+        <div class="admin-form__row"><label class="admin-form__label">Chọn file MP4</label><input class="admin-form__input" type="file" name="video" accept="video/mp4,video/*"></div>
+      </div>
+      <div class="admin-card">
+        <h3 class="admin-card__title">Ảnh nền / Poster</h3>
+        <p class="admin-card__note">Hiện khi chưa có video hoặc video đang tải.</p>
+        <img class="admin-preview-media" src="<%=c.slideshow.poster%>" alt="Poster hero">
+        <div class="admin-form__row"><label class="admin-form__label">Chọn ảnh nền</label><input class="admin-form__input" type="file" name="poster" accept="image/*"></div>
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3 class="admin-card__title">Nội dung hero</h3>
+      <div class="admin-form__row"><label class="admin-form__label">Tiêu đề hero</label><input class="admin-form__input" name="title" value="<%=c.slideshow.title%>"></div>
+      <div class="admin-form__row"><label class="admin-form__label">Mô tả hero</label><textarea class="admin-form__input admin-form__textarea" name="subtitle" rows="4"><%=c.slideshow.subtitle%></textarea></div>
+    </div>
+    <div class="admin-form__actions"><button class="admin-btn admin-btn--green" type="submit">Lưu</button><a class="admin-btn admin-btn--gray" href="/admin/qrs">Thẻ QR</a></div>
+  </form>
 </section>
 <%- include('_foot') %>
