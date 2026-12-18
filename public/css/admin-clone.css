@@ -1,0 +1,81 @@
+/* Admin clone extras: chi gom cac widget rieng cua ban clone (thu vien file, truong anh, album, tab SEO, phan trang). Giao dien chinh dung nguyen ban TEKORA: admin-menu.css + admin-nasani.css. */
+.hint {color: var(--muted); font-size: 12.5px; }
+.img-name {font-size: 11px; color: var(--muted); display: block; margin-top: 3px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inline-form {display: inline; }
+.total-note {color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
+.badge {display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 12px; font-weight: 700; background: #e9eff5; color: #546e7a; }
+.badge.st-new {background: #fde3e3; color: var(--red-dark); }
+.badge.st-confirmed {background: #e6f6ec; color: #146c2e; }
+.badge.st-cancelled {background: #e9eff5; color: #546e7a; }
+.status-select {padding: 5px 8px; }
+.tool-limit label {display: flex; align-items: center; gap: 6px; color: #41576e; }
+.pager {display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+.pg {min-width: 32px; text-align: center; padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: #33475e; font-weight: 600; }
+.pg:hover {text-decoration: none; border-color: var(--blue); }
+.pg.on {background: var(--blue); border-color: var(--blue); color: #fff; }
+.dash-post .badge {flex: 0 0 auto; }
+.frow .chk {display: inline-flex; align-items: center; gap: 6px; margin-right: 18px; padding-top: 8px; font-weight: 500; cursor: pointer; }
+.frow .chk input {width: 16px; height: 16px; accent-color: var(--green); }
+/* Truong chon anh/video */
+.media-field {display: flex; gap: 14px; flex: 1; min-width: 0; }
+.media-preview {flex: 0 0 190px; min-height: 110px; border: 1.5px dashed #b9cbdd; border-radius: 10px; background: #f8fbfe;
+  display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px; }
+.media-preview img, .media-preview video {max-width: 100%; max-height: 150px; border-radius: 6px; display: block; }
+.media-field:not(.has-file) .media-img {display: none; }
+.media-field .no-file {display: none; color: #93a7bb; font-size: 12.5px; }
+.media-field:not(.has-file) .no-file {display: block; }
+.media-controls {flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.media-url {width: 100%; }
+.media-btns {display: flex; gap: 8px; flex-wrap: wrap; }
+/* Album trong form */
+.gallery-box {flex: 1; min-width: 0; }
+.gallery-grid {display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.g-item {position: relative; width: 110px; height: 82px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.g-item img {width: 100%; height: 100%; object-fit: cover; display: block; }
+.g-del {position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border: none; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 14px; line-height: 1; }
+.gallery-actions {display: flex; gap: 8px; }
+/* The SEO */
+.seo-card {padding-top: 14px; }
+.seo-head {display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.seo-head strong {font-size: 16px; color: var(--blue-dark); letter-spacing: .5px; }
+.seo-tabs {display: flex; gap: 6px; }
+.seo-tab {border: 1px solid var(--line); background: #f4f8fc; border-radius: 7px 7px 0 0; padding: 7px 18px; font-weight: 700; color: #546e7a; }
+.seo-tab.on {background: var(--blue); border-color: var(--blue); color: #fff; }
+/* ---------- Thu vien file ---------- */
+.lib-modal {position: fixed; inset: 0; background: rgba(13, 35, 60, .55); z-index: 100; display: flex; align-items: center; justify-content: center; }
+.lib-modal[hidden] {display: none; }
+.lib-box {background: #fff; width: min(1060px, 94vw); height: min(640px, 90vh); border-radius: 13px; display: flex; flex-direction: column; overflow: hidden; }
+.lib-head {display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.lib-close {border: none; background: none; font-size: 24px; line-height: 1; color: #546e7a; }
+.lib-box iframe {flex: 1; border: none; width: 100%; }
+.lib-body {background: var(--bg); }
+.lib-page {padding: 16px; }
+.lib-toolbar {display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+.lib-tabs {display: flex; gap: 4px; }
+.lib-tabs a {padding: 6px 13px; border-radius: 7px; background: #fff; border: 1px solid var(--line); color: #33475e; font-weight: 600; }
+.lib-tabs a.on {background: var(--blue); border-color: var(--blue); color: #fff; }
+.lib-tabs a:hover {text-decoration: none; }
+.lib-search {display: flex; gap: 6px; margin-left: auto; }
+.lib-status {color: #546e7a; font-size: 12.5px; margin: 4px 0 12px; min-height: 16px; }
+.lib-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
+.lib-item {background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 7px; cursor: pointer; position: relative; }
+.lib-item:hover {border-color: var(--blue); }
+.lib-item img {width: 100%; height: 86px; object-fit: cover; border-radius: 7px; display: block; }
+.lib-video {height: 86px; border-radius: 7px; background: #16324f; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; overflow: hidden; }
+.lib-video video {width: 100%; height: 100%; object-fit: cover; }
+.lib-name {font-size: 11px; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-size {font-size: 11px; color: #93a7bb; }
+.lib-del {position: absolute; top: 4px; right: 4px; width: 21px; height: 21px; border: none; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 13px; line-height: 1; }
+.media-field {flex-direction: column; }
+
+/* bo sung nho cho khung TEKORA */
+.admin-panel__limit { margin-left: auto; }
+.admin-panel__limit select { padding: 7px 10px; border: 1px solid #d7dee8; border-radius: 8px; font: inherit; background: #fff; }
+.admin-panel__toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.media-btns .admin-btn, .gallery-actions .admin-btn { padding: 7px 14px; font-size: 13px; cursor: pointer; }
+.admin-thumb--lg { max-width: 150px; max-height: 100px; }
+.lib-btn { padding: 7px 14px; font-size: 13px; cursor: pointer; text-decoration: none; }
+.clone-chks { display: inline-flex; gap: 16px; flex-wrap: wrap; padding-top: 9px; }
+textarea.rich { min-height: 320px; }
+.lib-modal iframe { width: 100%; height: 70vh; border: 0; }
+

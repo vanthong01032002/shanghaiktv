@@ -1,11 +1,14 @@
-<%- include('layout-top') %><h1>Về chúng tôi</h1>
-<form class="form" method="post" action="/admin/about" enctype="multipart/form-data">
-<label>Dòng nhỏ (kicker)<input name="kicker" value="<%=c.about.kicker%>"></label>
-<label>Tiêu đề<input name="title" value="<%=c.about.title%>"></label>
-<label>Mô tả<textarea name="desc" rows="4"><%=c.about.desc%></textarea></label>
-<label>Nội dung<textarea name="content" rows="6"><%=c.about.content%></textarea></label>
-<label>Hình ảnh<input type="file" name="image" accept="image/*"><img class="preview" src="<%=c.about.image%>"></label>
-<label>Tiêu đề ưu đãi<input name="promoTitle" value="<%=c.about.promoTitle%>"></label>
-<label>Nội dung ưu đãi<textarea name="promo" rows="3"><%=c.about.promo%></textarea></label>
-<button class="btn">Lưu</button></form>
-<%- include('layout-bottom') %>
+<%- include('_head',{title:'Về chúng tôi'})%>
+<section class="admin-panel">
+<div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý / Về chúng tôi</h1><hr class="admin-panel__rule"></div>
+<% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%} %>
+<div class="admin-form__row"><label class="admin-form__label">Dòng nhỏ (kicker)<input class="admin-form__input" name="kicker" value="<%=c.about.kicker%>"></label></div>
+<div class="admin-form__row"><label class="admin-form__label">Tiêu đề<input class="admin-form__input" name="title" value="<%=c.about.title%>"></label></div>
+<div class="admin-form__row"><label class="admin-form__label">Mô tả<textarea class="admin-form__input admin-form__textarea" name="desc" rows="4"><%=c.about.desc%></textarea></label></div>
+<div class="admin-form__row"><label class="admin-form__label">Nội dung<textarea class="admin-form__input admin-form__textarea" name="content" rows="6"><%=c.about.content%></textarea></label></div>
+<div class="admin-form__row"><label class="admin-form__label">Hình ảnh<input class="admin-form__input" type="file" name="image" accept="image/*"><img class="admin-thumb admin-thumb--lg" src="<%=c.about.image%>"></label></div>
+<div class="admin-form__row"><label class="admin-form__label">Tiêu đề ưu đãi<input class="admin-form__input" name="promoTitle" value="<%=c.about.promoTitle%>"></label></div>
+<div class="admin-form__row"><label class="admin-form__label">Nội dung ưu đãi<textarea class="admin-form__input admin-form__textarea" name="promo" rows="3"><%=c.about.promo%></textarea></label></div>
+<div class="admin-form__actions"><button class="admin-btn admin-btn--green" type="submit">Lưu</button></div></form>
+</section>
+<%- include('_foot') %>

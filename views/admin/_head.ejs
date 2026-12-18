@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin - <%= title %></title>
+    <link rel="stylesheet" href="/css/admin-menu.css?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/admin-nasani.css?v=5" />
+    <link rel="stylesheet" href="/css/admin-clone.css?v=1" />
+    <style>
+    .dv-toasts { position: fixed; top: 18px; right: 18px; z-index: 99999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+    .dv-toast { pointer-events: auto; display: flex; gap: 12px; align-items: flex-start; min-width: 300px; max-width: 430px; background: #fff; border-radius: 12px; box-shadow: 0 18px 44px rgba(8,61,110,.22); padding: 14px 16px; border-left: 5px solid #16a34a; animation: dvToastIn .35s cubic-bezier(.2,.9,.3,1.2); }
+    .dv-toast--error { border-left-color: #dc2626; }
+    .dv-toast__ico { flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 16px; background: #16a34a; }
+    .dv-toast--error .dv-toast__ico { background: #dc2626; }
+    .dv-toast__body { flex: 1; }
+    .dv-toast__title { font-weight: 800; color: #0a2e52; font-size: 14.5px; margin: 1px 0 2px; }
+    .dv-toast__msg { color: #41505f; font-size: 13.5px; line-height: 1.45; word-break: break-word; }
+    .dv-toast__close { flex: none; border: 0; background: transparent; color: #94a3b8; font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 4px; }
+    .dv-toast__close:hover { color: #0a2e52; }
+    .dv-toast--out { opacity: 0; transform: translateX(24px); transition: all .3s; }
+    @keyframes dvToastIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+    </style>
+</head>
+<body class="admin-body">
+
+    <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="admin-sidebar" aria-label="Menu quản trị">
+    <button class="admin-sidebar__close" id="sidebarClose" aria-label="Đóng menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <a href="/admin" class="admin-sidebar__brand">
+        <img src="/images/tekora-logo.png" alt="TEKORA" class="admin-sidebar__logo-img" style="width:216px;height:auto;max-height:100px;display:block;margin:0 auto;">
+    </a>
+
+    <nav class="admin-sidebar__nav">
+        <div class="admin-sidebar__section">
+            <h2 class="admin-sidebar__heading">Tổng quan</h2>
+            <a href="/admin" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Bảng điều khiển</a>
+        </div>
+        <div class="admin-sidebar__section">
+            <h2 class="admin-sidebar__heading">Quản lý bài viết</h2>
+            <a href="/admin/branches" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Chuỗi chi nhánh</a>
+            <a href="/admin/rooms" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Danh mục phòng</a>
+            <a href="/admin/news" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Tin tức</a>
+        </div>
+        <div class="admin-sidebar__section">
+            <h2 class="admin-sidebar__heading">Quản lý trang tĩnh</h2>
+            <a href="/admin/about" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Về chúng tôi</a>
+            <a href="/admin/criteria" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Tiêu chí</a>
+        </div>
+        <div class="admin-sidebar__section">
+            <h2 class="admin-sidebar__heading">Quản lý hình ảnh - Liên kết</h2>
+            <a href="/admin/slideshow" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Slideshow</a>
+            <a href="/admin/qrs" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Thẻ QR</a>
+            <a href="/admin/album" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Album ảnh</a>
+            <a href="/admin/videos" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Video TikTok</a>
+        </div>
+        <div class="admin-sidebar__section">
+            <h2 class="admin-sidebar__heading">Cấu hình</h2>
+            <a href="/admin/settings" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Thiết lập thông tin</a>
+            <a href="/admin/settings" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Icon mạng xã hội</a>
+        </div>
+    </nav>
+</aside>
+
+    <div class="admin-content">
+<header class="admin-topbar-wrap">
+    <div class="admin-topbar">
+        <div class="admin-topbar__left">
+            <button class="admin-hamburger" id="adminHamburger" aria-label="Mở menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <span class="admin-topbar__emoji" aria-hidden="true">👋</span>
+            <p class="admin-topbar__hello">Xin chào: <strong><%= typeof adminUser !== 'undefined' ? adminUser.full_name : 'Administrator' %></strong></p>
+        </div>
+
+        <div class="admin-topbar__center">
+            <label class="visually-hidden" for="admin-global-search">Tìm kiếm</label>
+            <div class="admin-topbar__search-inner">
+                <span class="admin-topbar__search-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                </span>
+                <input type="search" id="admin-global-search" class="admin-topbar__search" placeholder="Tìm kiếm (Ctrl+/)" autocomplete="off" />
+            </div>
+        </div>
+
+        <div class="admin-topbar__right">
+            <span class="admin-topbar__version" title="Phiên bản quản trị">VERSION 1.0.0</span>
+            <a href="/"
+               target="_blank"
+               class="admin-topbar__icon-btn admin-topbar__view-site"
+               title="Xem Website"
+               aria-label="Xem Website">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <button type="button" id="admin-topbar-theme" class="admin-topbar__icon-btn" title="Giao diện sáng / tối" aria-label="Chế độ sáng tối">
+                <!-- Sun icon (light mode) -->
+                <svg id="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                <!-- Moon icon (dark mode) -->
+                <svg id="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <!--  <button type="button" class="admin-topbar__icon-btn" title="Lưới ứng dụng" aria-label="Lưới ứng dụng">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </button> -->
+            <% const _notify = (typeof adminNotify !== 'undefined' && adminNotify) ? adminNotify : { unread: 0, items: [] }; %>
+            <div class="admin-notify" id="adminNotify">
+                <button type="button" class="admin-topbar__icon-btn admin-topbar__icon-btn--notify" id="adminNotifyBtn" title="Thông báo" aria-label="Thông báo" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <% if (_notify.unread > 0) { %><span class="admin-topbar__badge" id="adminNotifyBadge"><%= _notify.unread > 99 ? '99+' : _notify.unread %></span><% } %>
+                </button>
+                <div class="admin-notify-dropdown" id="adminNotifyDropdown">
+                    <div class="and-head">
+                        <strong>Thông báo</strong>
+                        <% if (_notify.unread > 0) { %><button type="button" class="and-readall" id="adminNotifyReadAll">Đánh dấu đã đọc</button><% } %>
+                    </div>
+                    <% if (_notify.items && _notify.items.length) { %>
+                    <div class="and-list">
+                        <% _notify.items.forEach(function(m) { %>
+                        <a href="/admin/branches" class="and-item<%= m.is_read ? '' : ' and-item--unread' %>">
+                            <span class="and-item__avatar"><%= (m.full_name || '?').trim().charAt(0).toUpperCase() %></span>
+                            <span class="and-item__body">
+                                <span class="and-item__name"><%= m.full_name %><% if (m.subject) { %> · <%= m.subject %><% } %></span>
+                                <span class="and-item__msg"><%= (m.message || '').slice(0, 80) %><%= (m.message || '').length > 80 ? '…' : '' %></span>
+                                <span class="and-item__time"><%= new Date(m.created_at).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }) %></span>
+                            </span>
+                            <% if (!m.is_read) { %><span class="and-item__dot"></span><% } %>
+                        </a>
+                        <% }); %>
+                    </div>
+                    <% } else { %>
+                    <p class="and-empty">Chưa có thông báo nào.</p>
+                    <% } %>
+                    <a href="/admin/branches" class="and-foot">Xem chuỗi chi nhánh</a>
+                </div>
+            </div>
+
+            <!-- User dropdown -->
+            <div class="admin-user-menu" id="adminUserMenu">
+                <button class="admin-topbar__icon-btn" id="adminUserBtn" title="Tài khoản" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </button>
+                <div class="admin-user-dropdown" id="adminUserDropdown">
+                    <div class="aud-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <strong><%= typeof adminUser !== 'undefined' ? adminUser.full_name : 'Administrator' %></strong>
+                    </div>
+                    <a href="/admin/settings" class="aud-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        Logo - Favicon
+                    </a>
+                    <a href="/admin/settings" class="aud-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        Cấu hình chung
+                    </a>
+                    <a href="/admin/album" class="aud-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+                        Album ảnh
+                    </a>
+                    
+                    <a href="/admin/news" class="aud-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+                        Tin tức
+                    </a>
+                    
+                    
+                    <div class="aud-divider"></div>
+                    <a href="/admin/logout" class="aud-item aud-item--danger">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        Đăng xuất
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+        <main class="admin-main">

@@ -1,10 +1,25 @@
-<%- include('layout-top') %>
-<div class="head"><h1><%=mod.label%></h1><a class="btn" href="/admin/<%=key%>/new">+ Thêm mới</a></div>
-<table><tr><th>Hình</th><th>Nội dung</th><th></th></tr>
-<% items.forEach(function(it){ %><tr>
-<td><% const img=it.image||it.icon||it.poster; if(img){%><img class="thumb" src="<%=img%>"><%}else{%>—<%}%></td>
-<td><strong><%=it.name||it.title||it.label||('#'+it.id)%></strong><br><small><%=it.address||it.desc||it.excerpt||it.link||it.file||''%></small></td>
-<td class="actions"><a class="btn ghost" href="/admin/<%=key%>/<%=it.id%>/edit">Sửa</a>
-<form method="post" action="/admin/<%=key%>/<%=it.id%>/delete" onsubmit="return confirm('Xóa mục này?')"><button class="btn danger">Xóa</button></form></td>
-</tr><% }) %></table>
-<%- include('layout-bottom') %>
+<%- include('_head',{title:'Danh sách '+mod.label}) %>
+<section class="admin-panel">
+  <div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý / <%=mod.label%></h1><hr class="admin-panel__rule"></div>
+  <% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%}%>
+  <div class="admin-panel__toolbar">
+    <a href="/admin/<%=key%>/new" class="admin-btn admin-btn--green"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> Thêm mới</a>
+  </div>
+  <div class="admin-table-wrap"><table class="admin-table">
+    <thead><tr><th width="60">STT</th><th>TIÊU ĐỀ</th><th width="110">HÌNH ẢNH</th><th width="120">THAO TÁC</th></tr></thead>
+    <tbody>
+    <% if(!items.length){%><tr><td colspan="4" class="admin-table__empty">Không có dữ liệu.</td></tr><%}%>
+    <% items.forEach(function(it,i){ const img=it.image||it.icon||it.poster; %>
+      <tr><td><%=i+1%></td>
+      <td><strong><%=it.name||it.title||it.label||('#'+it.id)%></strong><div class="blog-row-actions"><a href="/admin/<%=key%>/<%=it.id%>/edit" class="blog-action-link blog-action-link--edit">Edit</a></div>
+      <small><%=it.address||it.desc||it.excerpt||it.link||it.file||''%></small></td>
+      <td><% if(img){%><img src="<%=img%>" class="admin-thumb" alt=""><%}else{%><div class="admin-thumb-empty"><span>Chưa có ảnh</span></div><%}%></td>
+      <td class="admin-table__actions">
+        <a class="admin-action admin-action--edit" href="/admin/<%=key%>/<%=it.id%>/edit" title="Chỉnh sửa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a>
+        <form method="post" action="/admin/<%=key%>/<%=it.id%>/delete" class="inline-form" onsubmit="return confirm('Xóa mục này?')"><button class="admin-action admin-action--delete" type="submit" title="Xóa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button></form>
+      </td></tr>
+    <% }) %>
+    </tbody></table></div>
+  <p class="total-note">Tổng cộng: <%=items.length%> mục</p>
+</section>
+<%- include('_foot') %>

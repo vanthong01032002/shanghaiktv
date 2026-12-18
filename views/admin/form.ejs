@@ -1,13 +1,22 @@
-<%- include('layout-top') %>
-<h1><%=item.id?'Sửa':'Thêm'%> <%=mod.label%></h1>
-<form class="form" method="post" action="/admin/<%=key%>/save" enctype="multipart/form-data">
-<input type="hidden" name="id" value="<%=item.id||''%>">
-<% mod.fields.forEach(function([f,label,type]){ %>
-<label><%=label%>
-<% if(type==='file'){ %><input type="file" name="<%=f%>"><% if(item[f]){%><small>Hiện tại: <%=item[f]%></small><% if(/\.(jpg|png|webp|gif)$/i.test(item[f])){%><img class="preview" src="<%=item[f]%>"><%}%><%}%>
-<% }else if(type==='textarea'){ %><textarea name="<%=f%>" rows="5"><%=item[f]||''%></textarea>
-<% }else{ %><input name="<%=f%>" value="<%=item[f]||''%>"><% } %>
-</label><% }) %>
-<button class="btn">Lưu</button> <a class="btn ghost" href="/admin/<%=key%>">Quay lại</a>
-</form>
-<%- include('layout-bottom') %>
+<%- include('_head',{title:(item.id?'Cập nhật ':'Thêm mới ')+mod.label}) %>
+<section class="admin-panel">
+  <div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý / <%=mod.label%> — <%=item.id?'Cập nhật':'Thêm mới'%></h1><hr class="admin-panel__rule"></div>
+  <form method="post" action="/admin/<%=key%>/save" enctype="multipart/form-data" class="admin-form">
+    <input type="hidden" name="id" value="<%=item.id||''%>">
+    <% mod.fields.forEach(function([f,label,type]){ %>
+    <div class="admin-form__row"><label class="admin-form__label"><%=label%></label>
+      <% if(type==='file'){ %>
+        <% if(item[f]&&/\.(jpg|jpeg|png|webp|gif)$/i.test(item[f])){%><img src="<%=item[f]%>" class="admin-thumb admin-thumb--lg" alt=""><%}%>
+        <% if(item[f]){%><div><small>Hiện tại: <%=item[f]%></small></div><%}%>
+        <input class="admin-form__input" type="file" name="<%=f%>">
+      <% }else if(type==='textarea'){ %>
+        <textarea class="admin-form__input admin-form__textarea" name="<%=f%>" rows="5"><%=item[f]||''%></textarea>
+      <% }else{ %>
+        <input class="admin-form__input" type="text" name="<%=f%>" value="<%=item[f]||''%>">
+      <% } %>
+    </div>
+    <% }) %>
+    <div class="admin-form__actions"><button class="admin-btn admin-btn--green" type="submit">Lưu</button><a class="admin-btn admin-btn--gray" href="/admin/<%=key%>">Thoát</a></div>
+  </form>
+</section>
+<%- include('_foot') %>

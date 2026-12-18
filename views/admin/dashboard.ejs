@@ -1,5 +1,25 @@
-<%- include('layout-top') %>
-<h1>Tổng quan</h1><div class="cards">
-<% Object.entries(modules).forEach(function([k,m]){ %><a class="card" href="/admin/<%=k%>"><strong><%=c[k].length%></strong><span><%=m.label%></span></a><% }) %>
-</div><p class="note">Chọn mục ở menu trái để thêm / sửa / xóa. Mọi thay đổi hiện ngay ngoài website.</p>
-<%- include('layout-bottom') %>
+<%- include('_head',{title:'Bảng điều khiển'}) %>
+<section class="dash-welcome">
+  <div class="dash-welcome__text"><h1>Xin chào, Administrator 👋</h1><p>Quản lý toàn bộ nội dung Shanghai Karaoke tại đây.</p></div>
+  <div class="dash-welcome__actions">
+    <a href="/admin/news/new" class="dash-btn dash-btn--primary">Viết bài mới</a>
+    <a href="/" target="_blank" class="dash-btn dash-btn--ghost">Xem Website</a>
+  </div>
+</section>
+<% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%}%>
+<section class="dv-infobox-card">
+  <div class="dv-infobox-card__head"><h5 class="dv-infobox-card__title">Bảng điều khiển</h5></div>
+  <div class="dv-infobox-grid">
+  <% const colors=['#0b5fa5','#ff9f43','#ea5455','#28c76f','#7367f0','#00cfe8','#ff6b9d']; let i=0; %>
+  <% Object.entries(modules).forEach(function([k,m]){ %>
+    <a class="dv-info-box" href="/admin/<%=k%>" title="<%=m.label%>">
+      <span class="dv-info-box__icon" style="background:<%=colors[i++%colors.length]%>;"><strong style="color:#fff;font-size:20px"><%=c[k].length%></strong></span>
+      <span class="dv-info-box__content"><span class="dv-info-box__text"><%=m.label%></span><span class="dv-info-box__more">Xem thêm</span></span>
+    </a>
+  <% }) %>
+    <a class="dv-info-box" href="/admin/slideshow"><span class="dv-info-box__icon" style="background:#0b5fa5;"><strong style="color:#fff">▶</strong></span><span class="dv-info-box__content"><span class="dv-info-box__text">Slideshow MP4</span><span class="dv-info-box__more">Xem thêm</span></span></a>
+    <a class="dv-info-box" href="/admin/about"><span class="dv-info-box__icon" style="background:#ff9f43;"><strong style="color:#fff">i</strong></span><span class="dv-info-box__content"><span class="dv-info-box__text">Về chúng tôi</span><span class="dv-info-box__more">Xem thêm</span></span></a>
+    <a class="dv-info-box" href="/admin/settings"><span class="dv-info-box__icon" style="background:#28c76f;"><strong style="color:#fff">⚙</strong></span><span class="dv-info-box__content"><span class="dv-info-box__text">Thiết lập thông tin</span><span class="dv-info-box__more">Xem thêm</span></span></a>
+  </div>
+</section>
+<%- include('_foot') %>

@@ -1,11 +1,14 @@
-<%- include('layout-top') %><h1>Slideshow hero</h1>
-<form class="form" method="post" action="/admin/slideshow" enctype="multipart/form-data">
-<label>Video MP4 chạy nền hero (tự chạy tắt tiếng như 90S House)<input type="file" name="video" accept="video/mp4,video/*">
-<% if(c.slideshow.video){%><small>Hiện tại: <%=c.slideshow.video%></small><video class="preview" src="<%=c.slideshow.video%>" controls muted></video>
-<label class="check"><input type="checkbox" name="clearVideo" value="1"> Bỏ video, dùng ảnh nền</label><%}%></label>
-<label>Ảnh nền / poster<input type="file" name="poster" accept="image/*"><img class="preview" src="<%=c.slideshow.poster%>"></label>
-<label>Tiêu đề hero<input name="title" value="<%=c.slideshow.title%>"></label>
-<label>Mô tả hero<textarea name="subtitle" rows="4"><%=c.slideshow.subtitle%></textarea></label>
-<button class="btn">Lưu</button></form>
-<p class="note">Thẻ QR nhập ở mục <a href="/admin/qrs">Thẻ QR</a>: hình QR + mô tả + link.</p>
-<%- include('layout-bottom') %>
+<%- include('_head',{title:'Slideshow'})%>
+<section class="admin-panel">
+<div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý / Slideshow</h1><hr class="admin-panel__rule"></div>
+<% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%} %>
+<div class="admin-form__row"><label class="admin-form__label">Video MP4 chạy nền hero (tự chạy tắt tiếng như 90S House)<input class="admin-form__input" type="file" name="video" accept="video/mp4,video/*">
+<% if(c.slideshow.video){%><small>Hiện tại: <%=c.slideshow.video%></small><video class="admin-thumb admin-thumb--lg" src="<%=c.slideshow.video%>" controls muted></video>
+<label class="check"><input class="admin-form__input" type="checkbox" name="clearVideo" value="1"> Bỏ video, dùng ảnh nền</label></div><%}%></label></div>
+<div class="admin-form__row"><label class="admin-form__label">Ảnh nền / poster<input class="admin-form__input" type="file" name="poster" accept="image/*"><img class="admin-thumb admin-thumb--lg" src="<%=c.slideshow.poster%>"></label></div>
+<div class="admin-form__row"><label class="admin-form__label">Tiêu đề hero<input class="admin-form__input" name="title" value="<%=c.slideshow.title%>"></label></div>
+<div class="admin-form__row"><label class="admin-form__label">Mô tả hero<textarea class="admin-form__input admin-form__textarea" name="subtitle" rows="4"><%=c.slideshow.subtitle%></textarea></label></div>
+<div class="admin-form__actions"><button class="admin-btn admin-btn--green" type="submit">Lưu</button></div></form>
+<p class="total-note">Thẻ QR nhập ở mục <a href="/admin/qrs">Thẻ QR</a>: hình QR + mô tả + link.</p>
+</section>
+<%- include('_foot') %>
