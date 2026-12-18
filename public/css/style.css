@@ -360,6 +360,8 @@ html.js .reveal.visible{opacity:1;transform:none}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:900px){
+  .topbar{display:none}
+  .logo{top:6px}
   .section{padding:56px 0}
   .title-gold-serif{font-size:40px;letter-spacing:3px}
   .kicker-neon{font-size:24px}
