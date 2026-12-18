@@ -128,7 +128,7 @@ setInterval(function(){if(paused)return;var c=r.querySelector('.news-item');var 
 ['pointerdown','touchstart'].forEach(function(e){r.addEventListener(e,function(){paused=true},{passive:true})});
 ['pointerup','touchend'].forEach(function(e){r.addEventListener(e,function(){setTimeout(function(){paused=false},2500)},{passive:true})});})();
 
-(function(){var r=document.querySelector('.tiktok-grid');if(!r)return;var paused=false;
+(function(){var r=document.querySelector('.tiktok-row');if(!r)return;var paused=false;
 setInterval(function(){if(paused)return;var c=r.children[0];var w=c?c.offsetWidth+22:320;
  if(r.scrollLeft+r.clientWidth>=r.scrollWidth-10)r.scrollTo({left:0,behavior:'smooth'});
  else r.scrollBy({left:w,behavior:'smooth'});},3500);
