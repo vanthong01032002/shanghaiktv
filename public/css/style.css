@@ -546,3 +546,11 @@ html{margin-top:0!important}
  .fanpage-box iframe{height:260px!important}
 }
 @media(max-width:560px){.footer-grid{grid-template-columns:1fr 1fr!important;gap:16px}}
+
+@media(max-width:900px){
+ .news-grid{display:block!important}
+ .news-main{display:none!important}
+ .news-list{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px;padding-bottom:8px}
+ .news-list::-webkit-scrollbar{display:none}
+ .news-item{flex:0 0 86%;scroll-snap-align:start}
+}
