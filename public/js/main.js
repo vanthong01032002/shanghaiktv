@@ -147,6 +147,6 @@ if(!b||!p)return;b.addEventListener('click',function(){p.classList.toggle('open'
 if(x)x.addEventListener('click',function(){p.classList.remove('open')});})();
 
 (function(){var p=document.getElementById('promoPopup'),x=document.getElementById('promoClose');
-if(!p)return;function close(){p.remove()}
+if(!p)return;if(sessionStorage.getItem('promoClosed')){p.remove();return}function close(){sessionStorage.setItem('promoClosed','1');p.remove()}
 if(x)x.addEventListener('click',close);
 p.addEventListener('click',function(e){if(e.target===p)close()});})();
