@@ -646,3 +646,4 @@ html{margin-top:0!important}
  .cp-ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
  .float-contact{bottom:270px}
 }
+@media(max-width:900px){.float-contact{display:none!important}}
