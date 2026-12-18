@@ -529,3 +529,7 @@ html{margin-top:0!important}
 }
 .album-badge svg{animation:badgeSpin 14s linear infinite}
 @keyframes badgeSpin{to{transform:rotate(360deg)}}
+
+@media(max-width:900px){
+ .tiktok-grid{grid-template-columns:1fr!important;max-width:420px;margin-left:auto;margin-right:auto}
+}
