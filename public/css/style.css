@@ -677,3 +677,4 @@ html{margin-top:0!important}
 .about-side{display:flex;flex-direction:column;gap:16px}
 .about-dj-wrap{margin-top:4px}
 @media(max-width:900px){.about-side{align-items:center}.promo-box{width:100%}}
+.page-banner h1,.title-gold-serif,.article-title{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
