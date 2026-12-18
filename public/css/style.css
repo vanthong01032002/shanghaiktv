@@ -457,3 +457,4 @@ html{margin-top:0!important}
 .rooms-sec{padding-top:34px}
 .topbar-inner{gap:14px}
 .topbar-inner .lang-wrap{margin-left:auto}
+.lang-menu{position:fixed;z-index:200}

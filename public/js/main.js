@@ -64,7 +64,13 @@ window.googleTranslateElementInit = function () {
   const script = document.createElement('script');
   script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
   document.body.appendChild(script);
-  btn.addEventListener('click', (e) => { e.stopPropagation(); menu.classList.toggle('open'); });
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const r = btn.getBoundingClientRect();
+    menu.style.top = (r.bottom + 10) + 'px';
+    menu.style.left = Math.max(10, r.right - 170) + 'px';
+    menu.classList.toggle('open');
+  });
   document.addEventListener('click', () => menu.classList.remove('open'));
   menu.querySelectorAll('button[data-lang]').forEach((item) => {
     item.addEventListener('click', () => {
