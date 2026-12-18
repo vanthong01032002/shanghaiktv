@@ -134,3 +134,10 @@ setInterval(function(){if(paused)return;var c=r.children[0];var w=c?c.offsetWidt
  else r.scrollBy({left:w,behavior:'smooth'});},3500);
 ['pointerdown','touchstart','mouseenter'].forEach(function(e){r.addEventListener(e,function(){paused=true},{passive:true})});
 ['pointerup','touchend','mouseleave'].forEach(function(e){r.addEventListener(e,function(){setTimeout(function(){paused=false},2500)},{passive:true})});})();
+
+(function(){var r=document.getElementById('qrRow');if(!r)return;var paused=false;
+setInterval(function(){if(paused)return;var c=r.querySelector('.qr-card');var w=c?c.offsetWidth+14:180;
+ if(r.scrollLeft+r.clientWidth>=r.scrollWidth-10)r.scrollTo({left:0,behavior:'smooth'});
+ else r.scrollBy({left:w,behavior:'smooth'});},3000);
+['pointerdown','touchstart','mouseenter'].forEach(function(e){r.addEventListener(e,function(){paused=true},{passive:true})});
+['pointerup','touchend','mouseleave'].forEach(function(e){r.addEventListener(e,function(){setTimeout(function(){paused=false},2500)},{passive:true})});})();

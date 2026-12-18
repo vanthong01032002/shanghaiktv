@@ -585,3 +585,10 @@ html{margin-top:0!important}
  .lang-wrap{top:14px;right:14px}
  .lang-flag{width:52px;height:42px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0;margin:0}
 }
+
+@media(max-width:900px){
+ .qr-row{max-width:calc(100vw - 120px)}
+ .qr-card{flex:0 0 calc(50% - 7px)!important;padding:10px}
+ .qr-card img{width:100%;height:auto}
+ .qr-card span{font-size:12px}
+}
