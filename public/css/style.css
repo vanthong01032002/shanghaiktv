@@ -479,3 +479,4 @@ html{margin-top:0!important}
 .article-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .page-banner{background:radial-gradient(ellipse at 50% 0%,rgba(0,87,255,.28),transparent 60%),linear-gradient(180deg,#01040f,#000208)!important}
 .page-banner::before,.page-banner::after{opacity:.25!important}
+.rooms-page{background:radial-gradient(1100px 500px at 85% 0%,rgba(0,87,255,.16),transparent 60%),radial-gradient(900px 500px at 8% 30%,rgba(47,185,255,.10),transparent 60%),radial-gradient(2px 2px at 12% 22%,rgba(255,255,255,.8),transparent 60%),radial-gradient(1.5px 1.5px at 32% 68%,rgba(255,255,255,.6),transparent 60%),radial-gradient(2px 2px at 58% 14%,rgba(255,255,255,.7),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))!important}
