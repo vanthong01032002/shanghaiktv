@@ -1,0 +1,14 @@
+<%- include('_head',{title:'Quản lý SEOPAGE'})%>
+<section class="admin-panel">
+  <div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý SEOPAGE / <%=page.label%></h1><hr class="admin-panel__rule"></div>
+  <% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%}%>
+  <form class="admin-form" method="post" action="/admin/seopage/<%=key%>">
+    <div class="admin-card">
+      <div class="admin-form__row"><label class="admin-form__label">Tiêu đề SEO (title)</label><input class="admin-form__input" name="title" value="<%=page.title||''%>"></div>
+      <div class="admin-form__row"><label class="admin-form__label">Mô tả SEO (meta description)</label><textarea class="admin-form__input admin-form__textarea" name="description" rows="3"><%=page.description||''%></textarea></div>
+      <div class="admin-form__row"><label class="admin-form__label">Từ khóa (meta keywords)</label><input class="admin-form__input" name="keywords" value="<%=page.keywords||''%>"></div>
+    </div>
+    <div class="admin-form__actions"><button class="admin-btn admin-btn--green" type="submit">Lưu</button></div>
+  </form>
+</section>
+<%- include('_foot') %>

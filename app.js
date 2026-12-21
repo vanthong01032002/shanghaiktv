@@ -34,30 +34,32 @@ app.use(async (req, res, next) => {
     next();
 });
 
-const page = (view, title, extra = {}) => (req, res) => {
+const page = (view, title, seoKey) => (req, res) => {
     const { branches, rooms, news, album, priceRows } = req.content;
-    res.render(view, { title, branches, rooms, news, album, priceRows, ...extra });
+    const seo = (req.content.seopages || {})[seoKey] || {};
+    res.locals.seo = seo;
+    res.render(view, { title: seo.title || title, branches, rooms, news, album, priceRows });
 };
 
-app.get('/', page('home', 'SHANGHAI KARAOKE | Karaoke Trung Sơn'));
-app.get('/gioi-thieu', page('about', 'Giới thiệu | SHANGHAI KARAOKE'));
-app.get('/hang-phong', page('rooms', 'Hạng phòng | SHANGHAI KARAOKE'));
+app.get('/', page('home', 'SHANGHAI KARAOKE | Karaoke Trung Sơn', 'home'));
+app.get('/gioi-thieu', page('about', 'Giới thiệu | SHANGHAI KARAOKE', 'about'));
+app.get('/hang-phong', page('rooms', 'Hạng phòng | SHANGHAI KARAOKE', 'rooms'));
 app.get('/hang-phong/:slug', (req, res) => {
     const { rooms } = req.content;
     const room = rooms.find((r) => r.slug === req.params.slug);
     if (!room) return res.status(404).render('404', { title: 'Không tìm thấy trang' });
     res.render('room-detail', { title: room.name + ' | SHANGHAI KARAOKE', room, rooms });
 });
-app.get('/bang-gia', page('pricing', 'Bảng giá | SHANGHAI KARAOKE'));
-app.get('/album', page('album', 'Album ảnh | SHANGHAI KARAOKE'));
-app.get('/tin-tuc', page('news', 'Tin tức & Sự kiện | SHANGHAI KARAOKE'));
+app.get('/bang-gia', page('pricing', 'Bảng giá | SHANGHAI KARAOKE', 'pricing'));
+app.get('/album', page('album', 'Album ảnh | SHANGHAI KARAOKE', 'album'));
+app.get('/tin-tuc', page('news', 'Tin tức & Sự kiện | SHANGHAI KARAOKE', 'news'));
 app.get('/tin-tuc/:slug', (req, res) => {
     const { news } = req.content;
     const post = news.find((n) => n.slug === req.params.slug);
     if (!post) return res.status(404).render('404', { title: 'Không tìm thấy trang' });
     res.render('news-detail', { title: post.title + ' | SHANGHAI KARAOKE', post, news });
 });
-app.get('/lien-he', page('contact', 'Liên hệ đặt phòng | SHANGHAI KARAOKE'));
+app.get('/lien-he', page('contact', 'Liên hệ đặt phòng | SHANGHAI KARAOKE', 'contact'));
 app.get('/chi-nhanh/:slug', (req,res)=>{const b=req.content.branches.find(x=>x.slug===req.params.slug);if(!b)return res.status(404).render('404',{title:'Không tìm thấy trang'});res.render('branch-detail',{title:b.name+' | SHANGHAI KARAOKE',branch:b,branches:req.content.branches,rooms:req.content.rooms,news:req.content.news,album:req.content.album,priceRows:req.content.priceRows})});
 app.use('/admin', require('./apps/admin'));
 
