@@ -20,11 +20,17 @@ const MODULES={
  subscribers:{label:'Đăng ký nhận tin',fields:[['email','Email'],['phone','Số điện thoại'],['date','Ngày đăng ký']]},
  news:{label:'Tin tức',fields:[['title','Tiêu đề'],['day','Ngày (14)'],['month','Tháng (Tháng 12, 2026)'],['excerpt','Mô tả ngắn','textarea'],['content','Nội dung','textarea'],['image','Hình ảnh','file']]}
 };
-router.get('/login',(req,res)=>res.render('admin/login',{error:req.query.error}));
-router.post('/login',loginLimiter,(req,res)=>{
+const loginAttempts=new Map();
+router.get('/login',(req,res)=>res.render('admin/login',{error:req.query.error?decodeURIComponent(req.query.error):null}));
+router.post('/login',(req,res)=>{
  const u=process.env.ADMIN_USER||'admin',p=process.env.ADMIN_PASS||'Admin@123';
- if(req.body.username===u&&req.body.password===p){res.setHeader('Set-Cookie','admin='+u+'.'+sign(u)+'; HttpOnly; Path=/; Max-Age=604800; SameSite=Lax');return res.redirect('/admin')}
- res.redirect('/admin/login?error=1')});
+ const key=(req.ip||'')+'|'+(req.body.username||'');const now=Date.now();let rec=loginAttempts.get(key);
+ if(rec&&rec.lockUntil>now){const m=Math.ceil((rec.lockUntil-now)/60000);return res.redirect('/admin/login?error='+encodeURIComponent('Tài khoản đã bị khóa do đăng nhập sai 5 lần. Vui lòng thử lại sau '+m+' phút.'))}
+ if(req.body.username===u&&req.body.password===p){loginAttempts.delete(key);res.setHeader('Set-Cookie','admin='+u+'.'+sign(u)+'; HttpOnly; Path=/; Max-Age=604800; SameSite=Lax');return res.redirect('/admin')}
+ rec=rec||{count:0,lockUntil:0};rec.count++;
+ if(rec.count>=5){rec.lockUntil=now+15*60000;rec.count=0;loginAttempts.set(key,rec);return res.redirect('/admin/login?error='+encodeURIComponent('Đăng nhập sai 5 lần. Tài khoản đã bị khóa 15 phút.'))}
+ loginAttempts.set(key,rec);
+ res.redirect('/admin/login?error='+encodeURIComponent('Sai tài khoản hoặc mật khẩu. Bạn còn '+(5-rec.count)+' lần thử, sai đủ 5 lần sẽ bị khóa 15 phút.'))});
 router.get('/logout',(req,res)=>{res.setHeader('Set-Cookie','admin=; HttpOnly; Path=/; Max-Age=0');res.redirect('/admin/login')});
 router.use(guard);
 router.get('/',(req,res)=>{const c=content.load();res.render('admin/dashboard',{c,modules:MODULES,msg:req.query.msg})});
