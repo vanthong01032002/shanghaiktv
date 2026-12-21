@@ -25,12 +25,12 @@ router.get('/login',(req,res)=>res.render('admin/login',{error:req.query.error?d
 router.post('/login',(req,res)=>{
  const u=process.env.ADMIN_USER||'admin',p=process.env.ADMIN_PASS||'Admin@123';
  const key=(req.ip||'')+'|'+(req.body.username||'');const now=Date.now();let rec=loginAttempts.get(key);
- if(rec&&rec.lockUntil>now){const m=Math.ceil((rec.lockUntil-now)/60000);return res.redirect('/admin/login?error='+encodeURIComponent('Tài khoản đã bị khóa do đăng nhập sai 5 lần. Vui lòng thử lại sau '+m+' phút.'))}
+ if(rec&&rec.lockUntil>now){const m=Math.ceil((rec.lockUntil-now)/60000);return res.redirect('/admin/login?error='+encodeURIComponent('Sai thông tin, đã khóa. Thử lại sau '+m+' phút'))}
  if(req.body.username===u&&req.body.password===p){loginAttempts.delete(key);res.setHeader('Set-Cookie','admin='+u+'.'+sign(u)+'; HttpOnly; Path=/; Max-Age=604800; SameSite=Lax');return res.redirect('/admin')}
  rec=rec||{count:0,lockUntil:0};rec.count++;
- if(rec.count>=5){rec.lockUntil=now+15*60000;rec.count=0;loginAttempts.set(key,rec);return res.redirect('/admin/login?error='+encodeURIComponent('Đăng nhập sai 5 lần. Tài khoản đã bị khóa 15 phút.'))}
+ if(rec.count>=5){rec.lockUntil=now+15*60000;rec.count=0;loginAttempts.set(key,rec);return res.redirect('/admin/login?error='+encodeURIComponent('Sai thông tin, đã khóa 15 phút'))}
  loginAttempts.set(key,rec);
- res.redirect('/admin/login?error='+encodeURIComponent('Sai tài khoản hoặc mật khẩu. Bạn còn '+(5-rec.count)+' lần thử, sai đủ 5 lần sẽ bị khóa 15 phút.'))});
+ res.redirect('/admin/login?error='+encodeURIComponent('Sai thông tin còn '+(5-rec.count)+' lần thử'))});
 router.get('/logout',(req,res)=>{res.setHeader('Set-Cookie','admin=; HttpOnly; Path=/; Max-Age=0');res.redirect('/admin/login')});
 router.use(guard);
 router.get('/',(req,res)=>{const c=content.load();res.render('admin/dashboard',{c,modules:MODULES,msg:req.query.msg})});
