@@ -310,10 +310,10 @@
   },
   "subscribers": [],
   "popup": {
-    "image": "/images/album-1.jpg",
-    "width": 520,
-    "link": "/lien-he",
-    "enabled": "1"
+    "enabled": true,
+    "image": "/images/qr-whatsapp.jpg",
+    "width": 420,
+    "link": "https://wa.me/84795957560"
   },
   "seopages": {
     "home": {
