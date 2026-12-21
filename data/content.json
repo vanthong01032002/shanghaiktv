@@ -21,26 +21,26 @@
     {
       "id": 1,
       "label": "Shanghai Map",
-      "image": "/images/qr-1.jpg",
+      "image": "/images/qr-map.jpg",
       "link": ""
     },
     {
       "id": 2,
-      "label": "We chat Shanghai",
-      "image": "/images/qr-2.jpg",
+      "label": "WeChat Shanghai",
+      "image": "/images/qr-wechat.jpg",
       "link": ""
     },
     {
       "id": 3,
-      "label": "Zalo Shanghai",
-      "image": "/images/qr-3.jpg",
-      "link": "https://zalo.me/0706847286"
+      "label": "Telegram Shanghai",
+      "image": "/images/qr-telegram.jpg",
+      "link": ""
     },
     {
       "id": 4,
-      "label": "Shanghai@gmail...",
-      "image": "/images/qr-4.jpg",
-      "link": "mailto:Shanghai@gmail.com"
+      "label": "WhatsApp Shanghai",
+      "image": "/images/qr-whatsapp.jpg",
+      "link": ""
     },
     {
       "id": 5,
