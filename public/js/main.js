@@ -36,8 +36,8 @@ if (branchGrid) {
       if (branchGrid.scrollLeft >= loopWidth() - step() / 2) branchGrid.scrollLeft -= loopWidth();
     }, 650);
   }
-  let branchTimer = setInterval(() => slideBranch(1), 3000);
-  const restart = () => { clearInterval(branchTimer); branchTimer = setInterval(() => slideBranch(1), 3000); };
+  let branchTimer = setInterval(() => slideBranch(1), 1800);
+  const restart = () => { clearInterval(branchTimer); branchTimer = setInterval(() => slideBranch(1), 1800); };
   const prev = document.getElementById('branchPrev');
   const next = document.getElementById('branchNext');
   if (prev) prev.addEventListener('click', () => { slideBranch(-1); restart(); });
