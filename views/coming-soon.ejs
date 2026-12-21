@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;display:grid;place-items:center;background:#003a9e url('/images/coming-soon-bg.png?v=2') center/cover no-repeat;color:#fff;font-family:'Be Vietnam Pro',sans-serif;text-align:center;padding:24px}
 main{max-width:900px}
-h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(64px,13vw,150px);line-height:.92;letter-spacing:-2px;text-shadow:0 4px 0 rgba(0,60,160,.35),0 0 34px rgba(120,220,255,.85)}
+h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(48px,9vw,104px);line-height:.92;letter-spacing:-2px;text-shadow:0 4px 0 rgba(0,60,160,.35),0 0 34px rgba(120,220,255,.85)}
 .sub{font-style:italic;font-size:clamp(18px,3vw,30px);margin:26px 0 18px;text-shadow:0 2px 12px rgba(0,40,120,.8)}
 .count{display:flex;justify-content:center;gap:clamp(14px,4vw,44px);align-items:flex-start}
 .count b{font-family:'Montserrat',sans-serif;font-size:clamp(42px,8vw,78px);line-height:1;display:block;text-shadow:0 0 22px rgba(120,220,255,.8)}
@@ -26,9 +26,9 @@ h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(64px,13vw
   <h1>COMING<br>SOON</h1>
   <p class="sub">We are Still Working on it.</p>
   <div class="count">
-    <div><b id="cd">12</b><span>DAYS</span></div><i>:</i>
     <div><b id="ch">00</b><span>HOURS</span></div><i>:</i>
-    <div><b id="cm">00</b><span>MINUTES</span></div>
+    <div><b id="cm">00</b><span>MINUTES</span></div><i>:</i>
+    <div><b id="cs">00</b><span>SECONDS</span></div>
   </div>
   <p class="date">MONDAY 21 DECEMBER 2026</p>
   <p class="trial">Trial</p>
@@ -36,8 +36,8 @@ h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(64px,13vw
 <script>
 (function(){var target=new Date('2027-01-02T00:00:00+07:00').getTime();
 function pad(n){return String(n).padStart(2,'0')}
-function tick(){var d=Math.max(0,target-Date.now());var days=Math.floor(d/86400000);var hours=Math.floor(d%86400000/3600000);var mins=Math.floor(d%3600000/60000);
-document.getElementById('cd').textContent=pad(days);document.getElementById('ch').textContent=pad(hours);document.getElementById('cm').textContent=pad(mins);}
+function tick(){var d=Math.max(0,target-Date.now());var hours=Math.floor(d/3600000);var mins=Math.floor(d%3600000/60000);var secs=Math.floor(d%60000/1000);
+document.getElementById('ch').textContent=pad(hours);document.getElementById('cm').textContent=pad(mins);document.getElementById('cs').textContent=pad(secs);}
 tick();setInterval(tick,1000);})();
 </script>
 </body>
