@@ -121,3 +121,8 @@ textarea.rich { min-height: 320px; }
 .nasani-quick a:hover{border-color:#0b5fa5;color:#0b5fa5}
 @media(max-width:1100px){.nasani-boxes{grid-template-columns:1fr 1fr}.nasani-stats-row,.nasani-stats-row--half{grid-template-columns:1fr}}
 @media(max-width:600px){.nasani-boxes{grid-template-columns:1fr}}
+
+.admin-sidebar__toggle{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.admin-sidebar__section--collapsible .admin-sidebar__link{display:none}
+.admin-sidebar__section--collapsible.open .admin-sidebar__link{display:flex}
+.admin-sidebar__section--collapsible.open .admin-sidebar__chev{transform:rotate(180deg)}

@@ -15,6 +15,8 @@
   if(t)t.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',cur);localStorage.setItem('adminTheme',cur)});
   document.documentElement.setAttribute('data-theme',localStorage.getItem('adminTheme')||'light');
 })();
+document.querySelectorAll('.admin-sidebar__toggle').forEach(function(h){h.addEventListener('click',function(){h.parentElement.classList.toggle('open')})});
+if(location.pathname.indexOf('/admin/seopage')===0){var sec=document.querySelector('.admin-sidebar__section--collapsible');if(sec)sec.classList.add('open')}
 </script>
 </body>
 </html>

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/admin-nasani.css?v=5" />
-    <link rel="stylesheet" href="/css/admin-clone.css?v=4" />
+    <link rel="stylesheet" href="/css/admin-clone.css?v=5" />
     <style>
     .dv-toasts { position: fixed; top: 18px; right: 18px; z-index: 99999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
     .dv-toast { pointer-events: auto; display: flex; gap: 12px; align-items: flex-start; min-width: 300px; max-width: 430px; background: #fff; border-radius: 12px; box-shadow: 0 18px 44px rgba(8,61,110,.22); padding: 14px 16px; border-left: 5px solid #16a34a; animation: dvToastIn .35s cubic-bezier(.2,.9,.3,1.2); }
@@ -62,7 +62,9 @@
         <div class="admin-sidebar__section">
             <h2 class="admin-sidebar__heading">Cấu hình</h2>
             <a href="/admin/subscribers" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Đăng ký nhận tin</a>
-            <div class="admin-sidebar__group">QUẢN LÝ SEOPAGE</div>
+        </div>
+        <div class="admin-sidebar__section admin-sidebar__section--collapsible">
+            <h2 class="admin-sidebar__heading admin-sidebar__toggle">Quản lý SEOPAGE <span class="admin-sidebar__chev">▾</span></h2>
             <a href="/admin/seopage/home" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Trang chủ</a>
             <a href="/admin/seopage/about" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Giới thiệu</a>
             <a href="/admin/seopage/rooms" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Hạng phòng</a>
@@ -70,6 +72,9 @@
             <a href="/admin/seopage/news" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Tin tức</a>
             <a href="/admin/seopage/contact" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Liên hệ</a>
             <a href="/admin/seopage/pricing" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Bảng giá</a>
+        </div>
+        <div class="admin-sidebar__section">
+            <h2 class="admin-sidebar__heading">Cấu hình website</h2>
             <a href="/admin/popup" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Popup quảng cáo</a>
             <a href="/admin/logo" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Logo &amp; Favicon</a>
             <a href="/admin/settings" class="admin-sidebar__link"><span class="admin-sidebar__ico" aria-hidden="true"></span> Thiết lập thông tin</a>
