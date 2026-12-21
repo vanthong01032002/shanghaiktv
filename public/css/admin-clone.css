@@ -126,3 +126,21 @@ textarea.rich { min-height: 320px; }
 .admin-sidebar__section--collapsible .admin-sidebar__link{display:none}
 .admin-sidebar__section--collapsible.open .admin-sidebar__link{display:flex}
 .admin-sidebar__section--collapsible.open .admin-sidebar__chev{transform:rotate(180deg)}
+
+.nasani-toolbar,.nasani-search{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:14px;margin:14px 0;display:flex;gap:10px;align-items:center}
+.nasani-btn{display:inline-flex;gap:8px;align-items:center;color:#fff;font-weight:700;padding:11px 22px;border-radius:5px;text-decoration:none}
+.nasani-btn--add{background:#22c55e}
+.nasani-search input{width:220px;height:42px;border:1px solid #d1d5db;border-radius:5px;padding:0 12px}
+.nasani-search button{width:57px;height:42px;border:0;border-radius:5px;background:#b91c1c;color:#fff;font-size:22px;cursor:pointer}
+.nasani-table{background:#fff}
+.nasani-table th{text-transform:uppercase;color:#6b7280;font-size:13px}
+.nasani-table td{vertical-align:middle;border-bottom:1px solid #f1f5f9}
+.nasani-stt{width:50px;height:30px;border:1px solid #e5e7eb;border-radius:4px;text-align:center}
+.nasani-title{color:#374151;font-weight:600}
+.nasani-info{color:#6b7280;max-width:420px}
+.nasani-thumb{width:50px;height:50px;object-fit:cover;border-radius:6px}
+.nasani-switch{display:inline-flex;width:38px;height:22px;border-radius:999px;background:#22c55e;align-items:center;justify-content:flex-end;padding:2px;box-sizing:border-box}
+.nasani-switch i{width:18px;height:18px;border-radius:50%;background:#fff;color:#22c55e;display:grid;place-items:center;font-size:11px;font-style:normal}
+.nasani-actions{display:flex;gap:15px;justify-content:flex-end}
+.nasani-action{background:none;border:0;cursor:pointer;padding:0}
+.nasani-action svg{width:18px;height:18px}

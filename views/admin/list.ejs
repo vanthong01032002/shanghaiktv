@@ -1,25 +1,39 @@
 <%- include('_head',{title:'Danh sách '+mod.label}) %>
-<section class="admin-panel">
-  <div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý / <%=mod.label%></h1><hr class="admin-panel__rule"></div>
+<section class="admin-panel nasani-list">
+  <div class="admin-panel__head"><h1 class="admin-panel__title">Quản lý/<%=mod.label%></h1><hr class="admin-panel__rule"></div>
   <% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%}%>
-  <div class="admin-panel__toolbar">
-    <a href="/admin/<%=key%>/new" class="admin-btn admin-btn--green"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> Thêm mới</a>
+  <div class="nasani-toolbar">
+    <a href="/admin/<%=key%>/new" class="nasani-btn nasani-btn--add"><span>+</span> Thêm mới</a>
   </div>
-  <div class="admin-table-wrap"><table class="admin-table">
-    <thead><tr><th width="60">STT</th><th>TIÊU ĐỀ</th><th width="110">HÌNH ẢNH</th><th width="120">THAO TÁC</th></tr></thead>
+  <div class="nasani-search">
+    <input type="search" id="adminSearch" placeholder="Tìm kiếm">
+    <button type="button" aria-label="Tìm kiếm">⌕</button>
+  </div>
+  <div class="admin-table-wrap"><table class="admin-table nasani-table">
+    <thead><tr><th width="44"><input type="checkbox" id="checkAll"></th><th width="80">STT</th><th>TIÊU ĐỀ</th><th width="120">HÌNH ẢNH</th><th>THÔNG TIN</th><th width="110">HIỂN THỊ</th><th width="110">THAO TÁC</th></tr></thead>
     <tbody>
-    <% if(!items.length){%><tr><td colspan="4" class="admin-table__empty">Không có dữ liệu.</td></tr><%}%>
+    <% if(!items.length){%><tr><td colspan="7" class="admin-table__empty">Không có dữ liệu.</td></tr><%}%>
     <% items.forEach(function(it,i){ const img=it.image||it.icon||it.poster; %>
-      <tr><td><%=i+1%></td>
-      <td><strong><%=it.name||it.title||it.label||('#'+it.id)%></strong><div class="blog-row-actions"><a href="/admin/<%=key%>/<%=it.id%>/edit" class="blog-action-link blog-action-link--edit">Edit</a></div>
-      <small><%=it.address||it.desc||it.excerpt||it.link||it.file||''%></small></td>
-      <td><% if(img){%><img src="<%=img%>" class="admin-thumb" alt=""><%}else{%><div class="admin-thumb-empty"><span>Chưa có ảnh</span></div><%}%></td>
-      <td class="admin-table__actions">
-        <a class="admin-action admin-action--edit" href="/admin/<%=key%>/<%=it.id%>/edit" title="Chỉnh sửa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></a>
-        <form method="post" action="/admin/<%=key%>/<%=it.id%>/delete" class="inline-form" onsubmit="return confirm('Xóa mục này?')"><button class="admin-action admin-action--delete" type="submit" title="Xóa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button></form>
+      <tr class="nasani-row">
+      <td><input type="checkbox" class="row-check"></td>
+      <td><input class="nasani-stt" value="<%=i+1%>" readonly></td>
+      <td class="nasani-title"><%=it.name||it.title||it.label||it.email||('#'+it.id)%></td>
+      <td><% if(img){%><img src="<%=img%>" class="nasani-thumb" alt=""><%}else{%><div class="admin-thumb-empty"><span>Chưa có ảnh</span></div><%}%></td>
+      <td class="nasani-info"><%=it.address||it.desc||it.excerpt||it.link||it.file||it.phone||''%></td>
+      <td><span class="nasani-switch on"><i>✓</i></span></td>
+      <td class="admin-table__actions nasani-actions">
+        <a class="nasani-action" href="/admin/<%=key%>/<%=it.id%>/edit" title="Chỉnh sửa"><svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></a>
+        <form method="post" action="/admin/<%=key%>/<%=it.id%>/delete" class="inline-form" onsubmit="return confirm('Xóa mục này?')"><button class="nasani-action" type="submit" title="Xóa"><svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2m1 0v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6"/></svg></button></form>
       </td></tr>
     <% }) %>
     </tbody></table></div>
-  <p class="total-note">Tổng cộng: <%=items.length%> mục</p>
+  <div class="nasani-toolbar nasani-toolbar--bottom">
+    <a href="/admin/<%=key%>/new" class="nasani-btn nasani-btn--add"><span>+</span> Thêm mới</a>
+    <span class="total-note">Tổng cộng: <%=items.length%> mục</span>
+  </div>
 </section>
+<script>
+(function(){var q=document.getElementById('adminSearch');if(q)q.addEventListener('input',function(){var v=q.value.toLowerCase();document.querySelectorAll('.nasani-row').forEach(function(r){r.style.display=r.textContent.toLowerCase().includes(v)?'':'none'})});
+var all=document.getElementById('checkAll');if(all)all.addEventListener('change',function(){document.querySelectorAll('.row-check').forEach(function(c){c.checked=all.checked})});})();
+</script>
 <%- include('_foot') %>
