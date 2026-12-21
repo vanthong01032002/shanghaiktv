@@ -152,3 +152,5 @@ textarea.rich { min-height: 320px; }
 
 .nasani-actions{display:table-cell!important;text-align:right;vertical-align:middle}
 .nasani-actions .nasani-action,.nasani-actions form{display:inline-block;vertical-align:middle;margin-left:15px}
+.nasani-actions{white-space:nowrap}
+.nasani-actions form{display:inline-block!important}
