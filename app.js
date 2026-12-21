@@ -41,7 +41,8 @@ const page = (view, title, seoKey) => (req, res) => {
     res.render(view, { title: seo.title || title, branches, rooms, news, album, priceRows });
 };
 
-app.get('/', page('home', 'SHANGHAI KARAOKE | Karaoke Trung Sơn', 'home'));
+app.get('/', (req,res)=>res.render('coming-soon'));
+app.get('/index', page('home', 'SHANGHAI KARAOKE | Karaoke Trung Sơn', 'home'));
 app.get('/gioi-thieu', page('about', 'Giới thiệu | SHANGHAI KARAOKE', 'about'));
 app.get('/hang-phong', page('rooms', 'Hạng phòng | SHANGHAI KARAOKE', 'rooms'));
 app.get('/hang-phong/:slug', (req, res) => {

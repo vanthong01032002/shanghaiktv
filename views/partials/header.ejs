@@ -26,13 +26,13 @@
   <nav class="main-nav">
     <button class="hamburger" id="hamburger" aria-label="Mở menu">☰</button>
     <ul class="nav-list nav-left">
-      <li><a href="/" class="<%= path === '/' ? 'active' : '' %>">TRANG CHỦ</a></li>
+      <li><a href="/index" class="<%= path === '/index' ? 'active' : '' %>">TRANG CHỦ</a></li>
       <li class="sep">✦</li>
       <li><a href="/gioi-thieu" class="<%= path === '/gioi-thieu' ? 'active' : '' %>">GIỚI THIỆU</a></li>
       <li class="sep">✦</li>
       <li><a href="/hang-phong" class="<%= path.startsWith('/hang-phong') ? 'active' : '' %>">HẠNG PHÒNG</a></li>
     </ul>
-    <a class="logo" href="/"><img src="<%= site.logo || '/images/logo.jpg?v=2' %>" alt="Shanghai KTV"></a>
+    <a class="logo" href="/index"><img src="<%= site.logo || '/images/logo.jpg?v=2' %>" alt="Shanghai KTV"></a>
     <ul class="nav-list nav-right">
       <li><a href="/album" class="<%= path === '/album' ? 'active' : '' %>">ALBUM</a></li>
       <li class="sep">✦</li>
@@ -53,7 +53,7 @@
     </ul>
   </nav>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="/">TRANG CHỦ</a>
+    <a href="/index">TRANG CHỦ</a>
     <a href="/gioi-thieu">GIỚI THIỆU</a>
     <a href="/hang-phong">HẠNG PHÒNG</a>
     <a href="/album">ALBUM</a>
