@@ -729,3 +729,4 @@ html{margin-top:0!important}
 .marquee.dark .mq-neon{text-shadow:0 0 8px rgba(160,225,255,1),0 0 24px rgba(0,160,255,.95),0 0 48px rgba(0,120,255,.6)}
 
 @media(max-width:900px){.booking-frame,.booking form{max-width:100%;overflow:hidden}.booking input,.booking select,.booking textarea{width:100%!important;max-width:100%;min-width:0;box-sizing:border-box}}
+.feature-icon img,.feature img{width:92px!important;height:92px!important;object-fit:contain}
