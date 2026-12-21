@@ -149,3 +149,6 @@ textarea.rich { min-height: 320px; }
 .nasani-row-links{margin-top:8px;display:flex;gap:14px;font-size:13px}
 .nasani-row-links a{color:#dc2626;text-decoration:none}
 .nasani-row-links a:last-child{color:#16a34a}
+
+.nasani-actions{display:table-cell!important;text-align:right;vertical-align:middle}
+.nasani-actions .nasani-action,.nasani-actions form{display:inline-block;vertical-align:middle;margin-left:15px}
