@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><%= title %></title>
 <meta name="description" content="<%= (typeof seo!=='undefined'&&seo.description)||'Shanghai Karaoke — Karaoke Trung Sơn. Hotline '+site.hotline+'.' %>">
+<meta property="og:title" content="<%= title %>">
+<meta property="og:description" content="<%= (typeof seo!=='undefined'&&seo.description)||'' %>">
+<% if(typeof seo!=='undefined'&&seo.image){%><meta property="og:image" content="<%=seo.image%>"><%}%>
 <meta name="keywords" content="<%= (typeof seo!=='undefined'&&seo.keywords)||'' %>">.">
 <link rel="icon" href="<%= site.favicon || site.logo || '/images/logo.jpg?v=2' %>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
