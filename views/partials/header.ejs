@@ -8,8 +8,8 @@
 <meta property="og:title" content="<%= title %>">
 <meta property="og:description" content="<%= (typeof seo!=='undefined'&&seo.description)||'' %>">
 <% if(typeof seo!=='undefined'&&seo.image){%><meta property="og:image" content="<%=seo.image%>"><%}%>
-<meta name="keywords" content="<%= (typeof seo!=='undefined'&&seo.keywords)||'' %>">.">
-<link rel="icon" href="<%= site.favicon || site.logo || '/images/logo.jpg?v=2' %>">
+<meta name="keywords" content="<%= (typeof seo!=='undefined'&&seo.keywords)||'' %>">
+<link rel="icon" href="<%= (site.favicon || site.logo || '/images/logo.jpg') + '?v=' + Date.now() %>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=Orbitron:wght@600;800&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
