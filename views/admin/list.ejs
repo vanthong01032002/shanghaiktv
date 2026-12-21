@@ -4,22 +4,23 @@
   <% if(msg){%><div class="admin-alert admin-alert--success"><%=msg%></div><%}%>
   <div class="nasani-toolbar">
     <a href="/admin/<%=key%>/new" class="nasani-btn nasani-btn--add"><span>+</span> Thêm mới</a>
+    <button type="button" class="nasani-btn nasani-btn--delete-all" onclick="alert('Chọn mục cần xóa rồi bấm icon thùng rác từng dòng')">🗑 Xóa tất cả</button>
   </div>
   <div class="nasani-search">
     <input type="search" id="adminSearch" placeholder="Tìm kiếm">
     <button type="button" aria-label="Tìm kiếm">⌕</button>
   </div>
   <div class="admin-table-wrap"><table class="admin-table nasani-table">
-    <thead><tr><th width="44"><input type="checkbox" id="checkAll"></th><th width="80">STT</th><th>TIÊU ĐỀ</th><th width="120">HÌNH ẢNH</th><th>THÔNG TIN</th><th width="110">HIỂN THỊ</th><th width="110">THAO TÁC</th></tr></thead>
+    <thead><tr><th width="44"><input type="checkbox" id="checkAll"></th><th width="80">STT</th><th>TIÊU ĐỀ</th><th width="120">HÌNH ẢNH</th><th width="110">NỔI BẬT</th><th width="110">HIỂN THỊ</th><th width="110">THAO TÁC</th></tr></thead>
     <tbody>
     <% if(!items.length){%><tr><td colspan="7" class="admin-table__empty">Không có dữ liệu.</td></tr><%}%>
     <% items.forEach(function(it,i){ const img=it.image||it.icon||it.poster; %>
       <tr class="nasani-row">
       <td><input type="checkbox" class="row-check"></td>
       <td><input class="nasani-stt" value="<%=i+1%>" readonly></td>
-      <td class="nasani-title"><%=it.name||it.title||it.label||it.email||('#'+it.id)%></td>
+      <td class="nasani-title"><%=it.name||it.title||it.label||it.email||('#'+it.id)%><div class="nasani-row-links"><a href="/admin/<%=key%>/<%=it.id%>/edit">👁 View</a> <a href="/admin/<%=key%>/new">▣ Copy</a></div></td>
       <td><% if(img){%><img src="<%=img%>" class="nasani-thumb" alt=""><%}else{%><div class="admin-thumb-empty"><span>Chưa có ảnh</span></div><%}%></td>
-      <td class="nasani-info"><%=it.address||it.desc||it.excerpt||it.link||it.file||it.phone||''%></td>
+      <td><span class="nasani-switch on"><i>✓</i></span></td>
       <td><span class="nasani-switch on"><i>✓</i></span></td>
       <td class="admin-table__actions nasani-actions">
         <a class="nasani-action" href="/admin/<%=key%>/<%=it.id%>/edit" title="Chỉnh sửa"><svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></a>

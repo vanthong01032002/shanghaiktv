@@ -144,3 +144,8 @@ textarea.rich { min-height: 320px; }
 .nasani-actions{display:flex;gap:15px;justify-content:flex-end}
 .nasani-action{background:none;border:0;cursor:pointer;padding:0}
 .nasani-action svg{width:18px;height:18px}
+
+.nasani-btn--delete-all{background:#b91c1c;border:0;cursor:pointer;font:inherit}
+.nasani-row-links{margin-top:8px;display:flex;gap:14px;font-size:13px}
+.nasani-row-links a{color:#dc2626;text-decoration:none}
+.nasani-row-links a:last-child{color:#16a34a}
