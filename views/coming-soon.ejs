@@ -26,7 +26,7 @@ h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(56px,10.5
   <h1>COMING<br>SOON</h1>
   <p class="sub">We are Still Working on it.</p>
   <div class="count">
-    <div><b id="ch">00</b><span>HOURS</span></div><i>:</i>
+    <div><b id="ch">12</b><span>HOURS</span></div><i>:</i>
     <div><b id="cm">00</b><span>MINUTES</span></div><i>:</i>
     <div><b id="cs">00</b><span>SECONDS</span></div>
   </div>
@@ -34,7 +34,7 @@ h1{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(56px,10.5
   <p class="trial"><a href="/index" style="color:#fff;text-decoration:none">Trial</a></p>
 </main>
 <script>
-(function(){var target=new Date('2027-01-02T00:00:00+07:00').getTime();
+(function(){var target=Date.now()+12*3600000;
 function pad(n){return String(n).padStart(2,'0')}
 function tick(){var d=Math.max(0,target-Date.now());var hours=Math.floor(d/3600000);var mins=Math.floor(d%3600000/60000);var secs=Math.floor(d%60000/1000);
 document.getElementById('ch').textContent=pad(hours);document.getElementById('cm').textContent=pad(mins);document.getElementById('cs').textContent=pad(secs);}
